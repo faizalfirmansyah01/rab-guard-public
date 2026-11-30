@@ -132,7 +132,7 @@
      * @param {Object} mappingConfig
      * @returns {{ valid: boolean, errors: string[], warnings: string[] }}
      */
-    validateMapping: function (mappingConfig) {
+    validateMapping: function (mappingConfig, worksheetContext) {
       var errors = [];
       var warnings = [];
 
@@ -148,6 +148,73 @@
       var fields = mappingConfig.fields;
       var categoryLevels = Array.isArray(mappingConfig.categoryLevels) ? mappingConfig.categoryLevels : [];
       var levelIndexes = {};
+
+      // Manual mappings are checked against the actual worksheet range. The
+      // detector and ColumnMapper use zero-based row/column indexes; XLSX !ref
+      // stores the inclusive worksheet bounds as zero-based coordinates too.
+      if (worksheetContext) {
+        var sheet = worksheetContext.sheet;
+        var sheetName = worksheetContext.sheetName;
+        var workbookName = worksheetContext.workbookName;
+        var workbookFileSize = worksheetContext.workbookFileSize;
+        var storedContext = mappingConfig.worksheetContext;
+        if (!sheet || !sheet['!ref'] || !window.XLSX || !window.XLSX.utils || !window.XLSX.utils.decode_range) {
+          errors.push('Worksheet atau rentang sel tidak tersedia untuk memvalidasi pemetaan.');
+        } else {
+          try {
+            var range = window.XLSX.utils.decode_range(sheet['!ref']);
+            var headerRow = mappingConfig.headerRowIndex;
+            var headerEnd = Number.isInteger(mappingConfig.headerRowEndIndex)
+              ? mappingConfig.headerRowEndIndex : headerRow;
+            if (!Number.isInteger(headerRow) || headerRow < range.s.r || headerRow > range.e.r) {
+              errors.push('Indeks baris header tidak valid untuk worksheet ini.');
+            }
+            if (!Number.isInteger(headerEnd) || !Number.isInteger(headerRow) ||
+                headerEnd < headerRow || headerEnd > range.e.r) {
+              errors.push('Rentang baris header tidak valid untuk worksheet ini.');
+            }
+            if (Number.isInteger(headerRow) && Number.isInteger(mappingConfig.headerRow1Based) &&
+                mappingConfig.headerRow1Based !== headerRow + 1) {
+              errors.push('Nomor baris header tersimpan tidak sesuai dengan indeks barisnya.');
+            }
+            if (Number.isInteger(headerEnd) && Number.isInteger(mappingConfig.headerRowEnd1Based) &&
+                mappingConfig.headerRowEnd1Based !== headerEnd + 1) {
+              errors.push('Nomor akhir rentang header tidak sesuai dengan indeks barisnya.');
+            }
+            Object.keys(fields).forEach(function (fieldKey) {
+              var field = fields[fieldKey];
+              if (!field) return;
+              if (field.colIndex === undefined || field.colIndex === null || !Number.isInteger(field.colIndex) || field.colIndex < -1 ||
+                  (field.colIndex >= 0 && (field.colIndex < range.s.c || field.colIndex > range.e.c))) {
+                errors.push('Indeks kolom ' + fieldKey + ' tidak valid untuk worksheet ini.');
+              }
+            });
+            categoryLevels.forEach(function (level) {
+              if (!Number.isInteger(level.colIndex) || level.colIndex < range.s.c || level.colIndex > range.e.c) {
+                errors.push('Indeks kolom kategori tidak valid untuk worksheet ini.');
+              }
+            });
+            if (storedContext) {
+              if (storedContext.sheetName && storedContext.sheetName !== sheetName) {
+                errors.push('Pemetaan berasal dari worksheet yang berbeda.');
+              }
+              if (storedContext.workbookName && workbookName && storedContext.workbookName !== workbookName) {
+                errors.push('Pemetaan berasal dari workbook yang berbeda.');
+              }
+              if (Number.isFinite(storedContext.workbookFileSize) && Number.isFinite(workbookFileSize) &&
+                  storedContext.workbookFileSize !== workbookFileSize) {
+                errors.push('Ukuran workbook berubah sejak pemetaan dibuat; tinjau ulang pemetaan.');
+              }
+              if (storedContext.worksheetRef && storedContext.worksheetRef !== sheet['!ref']) {
+                errors.push('Rentang worksheet berubah sejak pemetaan dibuat; tinjau ulang pemetaan.');
+              }
+            }
+          } catch (rangeError) {
+            errors.push('Rentang worksheet tidak dapat digunakan untuk memvalidasi pemetaan.');
+          }
+        }
+      }
+
       categoryLevels.forEach(function (level) {
         if (!Number.isInteger(level.levelIndex) || level.levelIndex < 0 || levelIndexes[level.levelIndex]) {
           errors.push('Indeks level kategori tidak valid atau duplikat.');

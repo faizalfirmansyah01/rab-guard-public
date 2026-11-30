@@ -1,0 +1,90 @@
+/* RAB Guard — Design System Tokens (DesainPakeAI / SkyCiv-inspired) */
+:root {
+  --color-navy-900: #07122E;
+  --color-navy-800: #0B1740;
+  --color-navy-700: #12224F;
+  --color-accent-600: #1647FF;
+  --color-accent-500: #315EEA;
+  --color-accent-soft: #E7EDFF;
+  --color-white: #FFFFFF;
+  --color-workspace: #F5F7FB;
+  --color-text: #14243A;
+  --color-text-muted: #64748B;
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-muted: #9FB0D0;
+  --color-border: #DFE5EF;
+  --color-border-strong: #C6D0E0;
+  --color-border-dark: #1D2F5C;
+  --color-on-accent: #FFFFFF;
+  --color-focus: #6F92FF;
+  --color-success: #0E9F6E;
+  --color-success-soft: #E3F7EF;
+  --color-warning: #B45309;
+  --color-warning-soft: #FEF1DE;
+  --color-danger: #C2263B;
+  --color-danger-soft: #FDE9EB;
+
+  --font-display: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-display: 68px;
+  --text-heading-lg: 40px;
+  --text-heading-md: 28px;
+  --text-heading-sm: 20px;
+  --text-body-lg: 18px;
+  --text-body-md: 15px;
+  --text-body-sm: 13px;
+  --text-label-md: 12px;
+  --text-caption: 11px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-pill: 999px;
+
+  /* Bridge legacy style.css variables to the new design system */
+  --primary: var(--color-navy-900);
+  --primary-hover: var(--color-navy-700);
+  --primary-light: var(--color-accent-soft);
+  --secondary: var(--color-text-muted);
+  --accent: var(--color-accent-600);
+  --bg-main: var(--color-workspace);
+  --bg-neutral: var(--color-workspace);
+  --bg-card: var(--color-white);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --text-main: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --color-amber: var(--color-warning);
+  --color-error: var(--color-danger);
+  --font-sans: var(--font-body);
+}
+
+html {
+  font-family: var(--font-body);
+  color-scheme: light;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

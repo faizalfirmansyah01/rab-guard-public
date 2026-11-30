@@ -4,61 +4,557 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RAB Guard &bull; Construction Cost Review &amp; Audit System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/rab-guard-workspace.css">
+<link rel="stylesheet" href="css/workspace-shell.css">
+  <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/source-viewer.css">
+  <link rel="stylesheet" href="css/workspace-layout.css">
+  <link rel="stylesheet" href="css/audit-page.css">
+  <link rel="stylesheet" href="css/ingestion-page.css">
+  <link rel="stylesheet" href="css/workspace-redesign.css">
 </head>
+
 <body class="rg-body">
 
-  <div class="rg-app-shell flex min-h-screen bg-slate-50 text-slate-900">
-    <aside class="rg-sidebar sticky top-0 flex h-screen flex-col border-r bg-white" aria-label="Navigasi RAB Guard">
-      <div class="brand-area rg-brand-area">
-        <div class="brand-logo">RG</div>
-        <div class="brand-titles">
-          <h1>RAB Guard</h1>
-          <p>Construction Cost Review</p>
+  <!-- LANDING EXPERIENCE (DesainPakeAI / SkyCiv-inspired) -->
+  <div id="rg-landing-view" class="rabg-landing" data-node-id="landing.root">
+    <header data-node-id="landing.nav" style="position: relative; z-index: 20; padding: var(--space-5) var(--space-6);">
+      <nav class="rabg-nav" aria-label="Navigasi utama" style="display: flex; align-items: center; gap: var(--space-8); max-width: 1240px; margin: 0 auto; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 1px solid var(--color-border-dark); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-navy-800) 72%, transparent); backdrop-filter: blur(12px);">
+        <a href="#/" class="rabg-rise" aria-label="RAB Guard, halaman utama" style="display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-inverse); text-decoration: none;">
+          <span aria-hidden="true" style="display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-control); background: var(--color-accent-600); color: var(--color-on-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-white) 22%, transparent);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+          </span>
+          <span style="display: flex; flex-direction: column; line-height: 1.1;">
+            <span class="text-body-sm" style="font-weight: 600; letter-spacing: -0.01em;">RAB Guard</span>
+            <span class="text-caption" style="color: var(--color-text-inverse-muted); letter-spacing: 0.08em; text-transform: uppercase; font-size: 9px;">Cost Engineering</span>
+          </span>
+        </a>
+        <div class="rabg-nav__links rabg-rise rabg-rise--1" style="display: flex; align-items: center; gap: var(--space-6); margin-left: var(--space-4);">
+          <a href="#showcase" class="text-body-sm" style="text-decoration: none; font-weight: 500;">Produk</a>
+          <a href="#workflow" class="text-body-sm" style="text-decoration: none; font-weight: 500;">Alur kerja</a>
+          <a href="#modules" class="text-body-sm" style="text-decoration: none; font-weight: 500;">Modul analisis</a>
+        </div>
+        <div class="rabg-rise rabg-rise--2" style="display: flex; align-items: center; gap: var(--space-2); margin-left: auto;">
+          <a href="#/overview" class="rabg-nav__cta text-body-sm" style="padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); border: 1px solid var(--color-border-dark); color: var(--color-text-inverse); text-decoration: none; font-weight: 500; transition: background 180ms ease-out;">Buka workspace</a>
+          <a href="#/berkas" class="rabg-btn rabg-btn--primary text-body-sm" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--color-accent-600); color: var(--color-on-accent); text-decoration: none; font-weight: 600;">
+            Mulai audit
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="rabg-hero" data-node-id="landing.hero" style="position: relative; padding: var(--space-16) var(--space-6) 0; isolation: isolate;">
+      <div class="rabg-grid-field" aria-hidden="true"></div>
+      <div class="rabg-beam" aria-hidden="true"></div>
+      <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 50% at 50% 0%, color-mix(in srgb, var(--color-accent-600) 12%, transparent), transparent 70%);" aria-hidden="true"></div>
+      <div style="position: relative; max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6);" class="rabg-rise">
+          <span class="text-caption" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border-dark); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-navy-700) 70%, transparent); color: var(--color-text-inverse-muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-focus);"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            Audit RAB untuk pekerjaan konstruksi
+          </span>
+        </div>
+
+        <div class="rabg-hero-split" style="gap: var(--space-12); align-items: end;">
+          <div>
+            <h1 class="rabg-display rabg-rise rabg-rise--1" style="margin: 0; font-family: var(--font-display); font-size: var(--text-display); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; max-width: 15ch; text-wrap: balance;">
+              Periksa RAB konstruksi dengan presisi teknik.
+            </h1>
+            <p class="rabg-rise rabg-rise--2 text-body-lg" style="margin: var(--space-6) 0 0; max-width: 50ch; line-height: 1.6; color: var(--color-text-inverse-muted);">
+              RAB Guard membaca workbook Excel RAB, memetakan kolomnya, menghitung ulang setiap item, lalu menunjukkan temuan beserta selisih dan sel sumber yang perlu kamu tinjau.
+            </p>
+          </div>
+          <div class="rabg-rise rabg-rise--3" style="display: flex; flex-direction: column; gap: var(--space-3); min-width: 248px;">
+            <a href="#/berkas" class="rabg-btn rabg-btn--primary text-body-md" style="display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-5); border-radius: var(--radius-control); background: var(--color-accent-600); color: var(--color-on-accent); font-weight: 600; text-decoration: none; box-shadow: 0 12px 28px -18px var(--color-accent-600);">
+              Buka workspace proyek
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#showcase" class="rabg-btn rabg-btn--ghost text-body-md" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-radius: var(--radius-control); border: 1px solid var(--color-border-dark); color: var(--color-text-inverse); font-weight: 500; text-decoration: none; background: color-mix(in srgb, var(--color-white) 4%, transparent);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              Lihat alur produk
+            </a>
+          </div>
+        </div>
+
+        <div class="rabg-metrics rabg-rise rabg-rise--4" style="margin-top: var(--space-16); border-top: 1px solid var(--color-border-dark); border-bottom: 1px solid var(--color-border-dark);">
+          <div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5) var(--space-6); border-right: 1px solid var(--color-border-dark); min-width: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-focus); flex: none;"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>
+            <div style="min-width: 0;">
+              <p class="text-label-md" style="margin: 0; color: var(--color-text-inverse-muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">Penelusuran</p>
+              <p class="text-body-sm" style="margin: 2px 0 0; color: var(--color-text-inverse); font-weight: 500;">Temuan audit &rarr; sel sumber</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5) var(--space-6); border-right: 1px solid var(--color-border-dark); min-width: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-focus); flex: none;"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            <div style="min-width: 0;">
+              <p class="text-label-md" style="margin: 0; color: var(--color-text-inverse-muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">Pemeriksaan</p>
+              <p class="text-body-sm" style="margin: 2px 0 0; color: var(--color-text-inverse); font-weight: 500;">Hitung ulang total per item</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5) var(--space-6); min-width: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-focus); flex: none;"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            <div style="min-width: 0;">
+              <p class="text-label-md" style="margin: 0; color: var(--color-text-inverse-muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">Modul analisis</p>
+              <p class="text-body-sm" style="margin: 2px 0 0; color: var(--color-text-inverse); font-weight: 500;">Satuan &middot; Material &middot; Harga &middot; CCO</p>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="rg-sidebar-label">MENU UTAMA</div>
+    <!-- SHOWCASE -->
+    <section data-node-id="landing.showcase" id="showcase" class="rabg-section" style="position: relative; padding: var(--space-20) var(--space-6) var(--space-24); background: linear-gradient(180deg, var(--color-navy-900) 0%, var(--color-navy-800) 100%);">
+      <div style="position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, color-mix(in srgb, var(--color-white) 4%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-white) 4%, transparent) 1px, transparent 1px); background-size: 160px 160px;" aria-hidden="true"></div>
+      <div style="position: relative; max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-10);">
+          <div style="display: grid; gap: var(--space-3); max-width: 720px;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <span class="text-caption" style="font-weight: 600; letter-spacing: 0.14em; color: var(--color-focus);">01</span>
+              <span aria-hidden="true" style="width: 28px; height: 1px; background: var(--color-border-dark);"></span>
+              <span class="text-caption" style="font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-inverse-muted);">Showcase produk</span>
+            </div>
+            <h2 class="text-heading-lg" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.15; color: var(--color-text-inverse); text-wrap: balance;">Satu workstation, dari berkas Excel sampai laporan.</h2>
+          </div>
+        </div>
+
+        <div class="rabg-showcase rabg-rise rabg-rise--5" style="gap: var(--space-6); align-items: stretch;">
+          <div style="display: flex; flex-direction: column; border: 1px solid var(--color-border-dark); border-radius: var(--radius-panel); background: color-mix(in srgb, var(--color-navy-900) 60%, transparent); overflow: hidden;">
+            <div id="rabg-showcase-tablist" role="tablist" aria-label="Tahap produk" aria-orientation="vertical" class="rabg-tabs rabg-showcase__tabs" style="flex-direction: column; gap: 0; padding: var(--space-2);">
+              <button type="button" role="tab" id="tab-import" data-stage="import" aria-selected="true" aria-controls="panel-import" tabindex="0" class="rabg-tab" style="justify-content: flex-start; text-align: left; border-bottom: 0; border-left: 2px solid var(--color-accent-500); border-radius: var(--radius-control); padding: var(--space-4);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span style="font-size: var(--text-body-md);">Workbook Import</span>
+              </button>
+              <button type="button" role="tab" id="tab-audit-stage" data-stage="audit" aria-selected="false" aria-controls="panel-audit" tabindex="-1" class="rabg-tab" style="justify-content: flex-start; text-align: left; border-bottom: 0; border-left: 2px solid transparent; border-radius: var(--radius-control); padding: var(--space-4);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/></svg>
+                <span style="font-size: var(--text-body-md);">RAB Audit</span>
+              </button>
+              <button type="button" role="tab" id="tab-cost-stage" data-stage="cost" aria-selected="false" aria-controls="panel-cost" tabindex="-1" class="rabg-tab" style="justify-content: flex-start; text-align: left; border-bottom: 0; border-left: 2px solid transparent; border-radius: var(--radius-control); padding: var(--space-4);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span style="font-size: var(--text-body-md);">Cost Analysis</span>
+              </button>
+            </div>
+            <div style="padding: var(--space-4) var(--space-5) var(--space-5); border-top: 1px solid var(--color-border-dark); margin-top: auto;">
+              <p id="rabg-showcase-desc" class="text-body-sm" style="margin: 0; line-height: 1.6; color: var(--color-text-inverse-muted);">Inventaris workbook, deteksi header, pemetaan kolom, dan pratinjau data dalam satu alur impor.</p>
+            </div>
+          </div>
+
+          <div style="min-width: 0;">
+            <!-- Panel 1: Import -->
+            <div role="tabpanel" id="panel-import" aria-labelledby="tab-import" tabindex="0" class="rabg-stage-panel rabg-stage">
+              <div style="border-radius: var(--radius-panel); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-white); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--color-navy-900) 70%, transparent), 0 0 0 8px color-mix(in srgb, var(--color-white) 4%, transparent);">
+                <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--color-navy-800); color: var(--color-text-inverse-muted);">
+                  <div style="display: flex; gap: 6px;" aria-hidden="true">
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                  </div>
+                  <span class="text-caption" style="letter-spacing: 0.08em; text-transform: uppercase;">RAB Guard &middot; Berkas &amp; Pemetaan</span>
+                  <span style="flex: 1;"></span>
+                  <span class="text-caption" style="color: var(--color-text-inverse-muted);">Ilustrasi Alur Impor</span>
+                </div>
+                <div class="rabg-import-split" style="min-height: 332px; color: var(--color-text);">
+                  <div style="padding: var(--space-4); border-right: 1px solid var(--color-border); min-width: 0;">
+                    <div style="padding: var(--space-5) var(--space-4); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-card); text-align: center; background: var(--color-workspace);">
+                      <div style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: var(--radius-control); background: var(--color-accent-soft); color: var(--color-accent-600);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+                      </div>
+                      <p class="text-body-sm" style="margin: var(--space-3) 0 var(--space-1); font-weight: 600; color: var(--color-text);">RAB_Proyek_Konstruksi.xlsx</p>
+                      <p class="text-caption" style="margin: 0; color: var(--color-text-muted);">Deteksi sheet otomatis &middot; Parsing lokal di browser</p>
+                    </div>
+                    <p class="text-label-md" style="margin: var(--space-4) 0 var(--space-2); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted);">Worksheet</p>
+                    <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-1); border-radius: var(--radius-control); background: var(--color-accent-soft); color: var(--color-accent-600);">
+                      <span class="text-body-sm" style="flex: 1; font-weight: 600;">RAB Utama</span>
+                      <span class="text-caption" style="color: var(--color-text-muted);">BOQ Terdeteksi</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-1); border-radius: var(--radius-control); color: var(--color-text);">
+                      <span class="text-body-sm" style="flex: 1; font-weight: 500;">AHSP / Analisa</span>
+                      <span class="text-caption" style="color: var(--color-text-muted);">Referensi Harga</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); color: var(--color-text);">
+                      <span class="text-body-sm" style="flex: 1; font-weight: 500;">Rekapitulasi</span>
+                      <span class="text-caption" style="color: var(--color-text-muted);">Ringkasan Divisi</span>
+                    </div>
+                    <div style="margin-top: var(--space-4);">
+                      <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                        <span class="text-caption" style="color: var(--color-text-muted);">Parsing &amp; pemetaan kolom</span>
+                        <span class="text-caption" style="font-weight: 600; color: var(--color-success);">Siap diaudit</span>
+                      </div>
+                      <div style="height: 5px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden;">
+                        <div class="rabg-bar" style="width: 100%; height: 100%; border-radius: var(--radius-pill); background: var(--color-success);"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="padding: var(--space-4); min-width: 0;">
+                    <p class="text-label-md" style="margin: 0 0 var(--space-3); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted);">Pemetaan kolom kanonikal</p>
+                    <div class="rabg-map-row" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border);">
+                      <span class="text-caption" style="color: var(--color-text-muted);">Kolom A</span>
+                      <span class="text-body-sm" style="color: var(--color-text);">Kode pekerjaan</span>
+                      <span class="rabg-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </div>
+                    <div class="rabg-map-row" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border);">
+                      <span class="text-caption" style="color: var(--color-text-muted);">Kolom B</span>
+                      <span class="text-body-sm" style="color: var(--color-text);">Uraian pekerjaan</span>
+                      <span class="rabg-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </div>
+                    <div class="rabg-map-row" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border);">
+                      <span class="text-caption" style="color: var(--color-text-muted);">Kolom C</span>
+                      <span class="text-body-sm" style="color: var(--color-text);">Satuan</span>
+                      <span class="rabg-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </div>
+                    <div class="rabg-map-row" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border);">
+                      <span class="text-caption" style="color: var(--color-text-muted);">Kolom D</span>
+                      <span class="text-body-sm" style="color: var(--color-text);">Volume</span>
+                      <span class="rabg-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </div>
+                    <div class="rabg-map-row" style="padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border);">
+                      <span class="text-caption" style="color: var(--color-text-muted);">Kolom E</span>
+                      <span class="text-body-sm" style="color: var(--color-text);">Harga satuan</span>
+                      <span class="rabg-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </div>
+                    <div class="rabg-map-row" style="padding: var(--space-2) 0;">
+                      <span class="text-caption" style="color: var(--color-text-muted);">Kolom F</span>
+                      <span class="text-body-sm" style="color: var(--color-text);">Jumlah harga</span>
+                      <span class="text-caption" style="white-space: nowrap; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-600); font-weight: 600;">Terpetakan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Audit -->
+            <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit-stage" tabindex="0" class="rabg-stage-panel rabg-stage" hidden>
+              <div style="border-radius: var(--radius-panel); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-white); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--color-navy-900) 70%, transparent), 0 0 0 8px color-mix(in srgb, var(--color-white) 4%, transparent);">
+                <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--color-navy-800); color: var(--color-text-inverse-muted);">
+                  <div style="display: flex; gap: 6px;" aria-hidden="true">
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                  </div>
+                  <span class="text-caption" style="letter-spacing: 0.08em; text-transform: uppercase;">RAB Guard &middot; Pemeriksaan &amp; Audit</span>
+                  <span style="flex: 1;"></span>
+                  <span class="text-caption" style="color: var(--color-text-inverse-muted);">Traceability Sel Sumber</span>
+                </div>
+                <div style="padding: var(--space-5); color: var(--color-text); display: grid; gap: var(--space-3);">
+                  <div style="display: flex; gap: var(--space-2);">
+                    <span class="text-caption" style="padding: 3px var(--space-2); border-radius: var(--radius-pill); background: var(--color-danger-soft); color: var(--color-danger); font-weight: 600;">Error</span>
+                    <span class="text-caption" style="padding: 3px var(--space-2); border-radius: var(--radius-pill); background: var(--color-warning-soft); color: var(--color-warning); font-weight: 600;">Warning</span>
+                    <span class="text-caption" style="padding: 3px var(--space-2); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-600); font-weight: 600;">Info</span>
+                  </div>
+                  <div style="padding: var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-control); background: var(--color-white);">
+                    <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+                      <span style="width: 6px; height: 6px; border-radius: 999px; background: var(--color-danger);"></span>
+                      <span class="text-caption" style="font-weight: 600; text-transform: uppercase; color: var(--color-danger);">Error</span>
+                      <span class="text-caption" style="margin-left: auto; color: var(--color-text-muted); font-family: var(--font-mono);">RAB!H11</span>
+                    </div>
+                    <p class="text-body-sm" style="margin: 0; font-weight: 500;">Total item dihitung ulang berbeda dengan nilai pada sel sumber</p>
+                  </div>
+                  <div style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-workspace);">
+                    <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+                      <span style="width: 6px; height: 6px; border-radius: 999px; background: var(--color-warning);"></span>
+                      <span class="text-caption" style="font-weight: 600; text-transform: uppercase; color: var(--color-warning);">Warning</span>
+                      <span class="text-caption" style="margin-left: auto; color: var(--color-text-muted); font-family: var(--font-mono);">RAB!G11</span>
+                    </div>
+                    <p class="text-body-sm" style="margin: 0; font-weight: 500;">Referensi formula VLOOKUP menuju tabel harga satuan perlu verifikasi</p>
+                  </div>
+                  <p class="text-caption" style="margin: 0; color: var(--color-text-muted);">Unggah workbook Anda di workspace untuk melihat hasil audit nyata dan menyorot sel langsung pada XLSX Source Viewer.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Cost -->
+            <div role="tabpanel" id="panel-cost" aria-labelledby="tab-cost-stage" tabindex="0" class="rabg-stage-panel rabg-stage" hidden>
+              <div style="border-radius: var(--radius-panel); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-white); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--color-navy-900) 70%, transparent), 0 0 0 8px color-mix(in srgb, var(--color-white) 4%, transparent);">
+                <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--color-navy-800); color: var(--color-text-inverse-muted);">
+                  <div style="display: flex; gap: 6px;" aria-hidden="true">
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                    <span style="width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-dark);"></span>
+                  </div>
+                  <span class="text-caption" style="letter-spacing: 0.08em; text-transform: uppercase;">RAB Guard &middot; Simulasi Biaya</span>
+                  <span style="flex: 1;"></span>
+                  <span class="text-caption" style="color: var(--color-text-inverse-muted);">Sensitivitas &amp; Pareto</span>
+                </div>
+                <div style="padding: var(--space-5); color: var(--color-text);">
+                  <p class="text-label-md" style="margin: 0 0 var(--space-4); font-weight: 600; text-transform: uppercase; color: var(--color-text-muted);">Simulasi Sensitivitas Harga &amp; Kontributor Pareto</p>
+                  <div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border);">
+                    <div class="rabg-bar" style="flex: 1; height: 100%; border-radius: 3px 3px 0 0; background: var(--color-accent-600);"></div>
+                    <div class="rabg-bar" style="flex: 1; height: 84%; border-radius: 3px 3px 0 0; background: var(--color-accent-600); animation-delay: 60ms;"></div>
+                    <div class="rabg-bar" style="flex: 1; height: 68%; border-radius: 3px 3px 0 0; background: var(--color-accent-500); animation-delay: 120ms;"></div>
+                    <div class="rabg-bar" style="flex: 1; height: 52%; border-radius: 3px 3px 0 0; background: var(--color-accent-soft); animation-delay: 180ms;"></div>
+                    <div class="rabg-bar" style="flex: 1; height: 38%; border-radius: 3px 3px 0 0; background: var(--color-accent-soft); animation-delay: 240ms;"></div>
+                    <div class="rabg-bar" style="flex: 1; height: 24%; border-radius: 3px 3px 0 0; background: var(--color-accent-soft); animation-delay: 300ms;"></div>
+                  </div>
+                  <p class="text-caption" style="margin: var(--space-3) 0 0; color: var(--color-text-muted);">Hitung dampak perubahan persentase harga satuan terhadap total anggaran dan item prioritas Pareto di workspace.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section data-node-id="landing.workflow" id="workflow" class="rabg-section" style="padding: var(--space-24) var(--space-6); background: var(--color-workspace); color: var(--color-text);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-12);">
+          <div style="display: grid; gap: var(--space-3); max-width: 720px;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <span class="text-caption" style="font-weight: 600; letter-spacing: 0.14em; color: var(--color-accent-600);">02</span>
+              <span aria-hidden="true" style="width: 28px; height: 1px; background: var(--color-border-strong);"></span>
+              <span class="text-caption" style="font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted);">Alur kerja audit</span>
+            </div>
+            <h2 class="text-heading-lg" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.15; color: var(--color-text); text-wrap: balance;">Enam tahap yang dapat ditelusuri satu per satu.</h2>
+            <p class="text-body-lg" style="margin: 0; line-height: 1.6; color: var(--color-text-muted); max-width: 58ch;">Setiap tahap menyimpan konteksnya: berkas yang diimpor, pemetaan yang disetujui, temuan yang dihasilkan, dan proyeksi yang disimulasikan.</p>
+          </div>
+          <div class="rabg-reveal" data-visible="false" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-white);">
+            <span aria-hidden="true" style="width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--color-accent-600);"></span>
+            <span id="rabg-workflow-counter" class="text-body-sm" style="font-weight: 500; color: var(--color-text);">Tahap 1 dari 6</span>
+          </div>
+        </div>
+
+        <div style="position: relative;">
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 18px; height: 1px; background: var(--color-border);"></div>
+          <div id="rabg-workflow-progress" aria-hidden="true" style="position: absolute; left: 0; top: 18px; height: 2px; width: 16.66%; background: var(--color-accent-600); transition: width 420ms cubic-bezier(0.22, 0.61, 0.36, 1);"></div>
+          <div class="rabg-workflow" style="gap: var(--space-3); position: relative;">
+            <button type="button" class="rabg-step" data-step-index="0" aria-pressed="true" style="all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); min-width: 0;">
+              <span class="rabg-step__num" aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--color-accent-600); background: var(--color-accent-600); color: var(--color-on-accent); font-variant-numeric: tabular-nums; font-size: var(--text-caption); font-weight: 600; transition: background 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;">01</span>
+              <span style="min-width: 0;">
+                <span class="text-caption rabg-step__meta" style="display: block; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-600);">Berkas &amp; Pemetaan</span>
+                <span class="rabg-step__title text-body-md" style="display: block; margin-top: var(--space-1); font-weight: 600; color: var(--color-text); letter-spacing: -0.01em;">Impor workbook Excel</span>
+                <span class="text-body-sm" style="display: block; margin-top: var(--space-1); line-height: 1.55; color: var(--color-text-muted);">Unggah RAB berformat Excel. Setiap workbook dan worksheet tercatat dalam inventaris proyek.</span>
+              </span>
+            </button>
+            <button type="button" class="rabg-step" data-step-index="1" aria-pressed="false" style="all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); min-width: 0;">
+              <span class="rabg-step__num" aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-caption); font-weight: 600; transition: background 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;">02</span>
+              <span style="min-width: 0;">
+                <span class="text-caption rabg-step__meta" style="display: block; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-text-muted);">Header &amp; kolom</span>
+                <span class="rabg-step__title text-body-md" style="display: block; margin-top: var(--space-1); font-weight: 600; color: var(--color-text); letter-spacing: -0.01em;">Petakan data</span>
+                <span class="text-body-sm" style="display: block; margin-top: var(--space-1); line-height: 1.55; color: var(--color-text-muted);">Header terdeteksi otomatis, pemetaan kolom ditinjau, dan pratinjau data diperiksa sebelum diproses.</span>
+              </span>
+            </button>
+            <button type="button" class="rabg-step" data-step-index="2" aria-pressed="false" style="all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); min-width: 0;">
+              <span class="rabg-step__num" aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-caption); font-weight: 600; transition: background 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;">03</span>
+              <span style="min-width: 0;">
+                <span class="text-caption rabg-step__meta" style="display: block; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-text-muted);">Pemeriksaan &amp; Audit</span>
+                <span class="rabg-step__title text-body-md" style="display: block; margin-top: var(--space-1); font-weight: 600; color: var(--color-text); letter-spacing: -0.01em;">Jalankan audit RAB</span>
+                <span class="text-body-sm" style="display: block; margin-top: var(--space-1); line-height: 1.55; color: var(--color-text-muted);">Perhitungan dihitung ulang dan dibandingkan dengan nilai pada workbook sumber.</span>
+              </span>
+            </button>
+            <button type="button" class="rabg-step" data-step-index="3" aria-pressed="false" style="all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); min-width: 0;">
+              <span class="rabg-step__num" aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-caption); font-weight: 600; transition: background 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;">04</span>
+              <span style="min-width: 0;">
+                <span class="text-caption rabg-step__meta" style="display: block; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-text-muted);">Error &middot; Warning &middot; Info</span>
+                <span class="rabg-step__title text-body-md" style="display: block; margin-top: var(--space-1); font-weight: 600; color: var(--color-text); letter-spacing: -0.01em;">Tinjau temuan</span>
+                <span class="text-body-sm" style="display: block; margin-top: var(--space-1); line-height: 1.55; color: var(--color-text-muted);">Setiap temuan menyertakan item terdampak, selisih, bukti, dan sel sumber untuk ditelusuri.</span>
+              </span>
+            </button>
+            <button type="button" class="rabg-step" data-step-index="4" aria-pressed="false" style="all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); min-width: 0;">
+              <span class="rabg-step__num" aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-caption); font-weight: 600; transition: background 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;">05</span>
+              <span style="min-width: 0;">
+                <span class="text-caption rabg-step__meta" style="display: block; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-text-muted);">Simulasi Biaya</span>
+                <span class="rabg-step__title text-body-md" style="display: block; margin-top: var(--space-1); font-weight: 600; color: var(--color-text); letter-spacing: -0.01em;">Simulasikan biaya</span>
+                <span class="text-body-sm" style="display: block; margin-top: var(--space-1); line-height: 1.55; color: var(--color-text-muted);">Proyeksikan biaya dengan skenario kenaikan harga dan lihat kontributor biaya terbesar.</span>
+              </span>
+            </button>
+            <button type="button" class="rabg-step" data-step-index="5" aria-pressed="false" style="all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); min-width: 0;">
+              <span class="rabg-step__num" aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-caption); font-weight: 600; transition: background 220ms ease-out, color 220ms ease-out, border-color 220ms ease-out;">06</span>
+              <span style="min-width: 0;">
+                <span class="text-caption rabg-step__meta" style="display: block; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-text-muted);">Laporan &amp; Ekspor</span>
+                <span class="rabg-step__title text-body-md" style="display: block; margin-top: var(--space-1); font-weight: 600; color: var(--color-text); letter-spacing: -0.01em;">Analisis &amp; laporan</span>
+                <span class="text-body-sm" style="display: block; margin-top: var(--space-1); line-height: 1.55; color: var(--color-text-muted);">Bawa hasil analisis tambahan ke laporan audit, lalu ekspor sesuai format yang tersedia.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULES -->
+    <section data-node-id="landing.modules" id="modules" class="rabg-section" style="padding: var(--space-24) var(--space-6); background: var(--color-white); color: var(--color-text);">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-10);">
+          <div style="display: grid; gap: var(--space-3); max-width: 720px;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <span class="text-caption" style="font-weight: 600; letter-spacing: 0.14em; color: var(--color-accent-600);">03</span>
+              <span aria-hidden="true" style="width: 28px; height: 1px; background: var(--color-border-strong);"></span>
+              <span class="text-caption" style="font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted);">Analisis tambahan</span>
+            </div>
+            <h2 class="text-heading-lg" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.15; color: var(--color-text); text-wrap: balance;">Modul lanjutan untuk memeriksa di luar total anggaran.</h2>
+            <p class="text-body-lg" style="margin: 0; line-height: 1.6; color: var(--color-text-muted); max-width: 58ch;">Empat pemeriksaan yang dapat dijalankan pada workbook yang sama, tanpa meninggalkan workspace proyek.</p>
+          </div>
+          <a href="#/overview" class="rabg-btn rabg-btn--light-ghost text-body-sm" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); border: 1px solid var(--color-border-strong); color: var(--color-text); text-decoration: none; font-weight: 600;">
+            Lihat di workspace
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="rabg-modules" style="gap: var(--space-4);">
+          <article class="rabg-module" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); min-width: 0; border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-workspace); transition: border-color 180ms ease-out;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-control); background: var(--color-accent-soft); color: var(--color-accent-600);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg>
+              </span>
+              <span class="text-caption" style="color: var(--color-text-muted); font-variant-numeric: tabular-nums;">01</span>
+            </div>
+            <h3 class="text-heading-sm" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.015em; color: var(--color-text);">Pengecekan Satuan</h3>
+            <p class="text-body-sm" style="margin: 0; line-height: 1.6; color: var(--color-text-muted);">Menandai pekerjaan yang memakai satuan tidak lazim untuk jenis pekerjaannya, seperti volume dicampur meter lari.</p>
+          </article>
+          <article class="rabg-module" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); min-width: 0; border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-white); transition: border-color 180ms ease-out;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-control); background: var(--color-accent-soft); color: var(--color-accent-600);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </span>
+              <span class="text-caption" style="color: var(--color-text-muted); font-variant-numeric: tabular-nums;">02</span>
+            </div>
+            <h3 class="text-heading-sm" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.015em; color: var(--color-text);">Rekap Kebutuhan Material</h3>
+            <p class="text-body-sm" style="margin: 0; line-height: 1.6; color: var(--color-text-muted);">Menggabungkan kebutuhan material dari seluruh item menjadi satu daftar kuantitas per pekerjaan.</p>
+          </article>
+          <article class="rabg-module" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); min-width: 0; border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-white); transition: border-color 180ms ease-out;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-control); background: var(--color-accent-soft); color: var(--color-accent-600);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><circle cx="10" cy="12" r="1.5"/><circle cx="15" cy="8" r="1.5"/><circle cx="18" cy="15" r="1.5"/></svg>
+              </span>
+              <span class="text-caption" style="color: var(--color-text-muted); font-variant-numeric: tabular-nums;">03</span>
+            </div>
+            <h3 class="text-heading-sm" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.015em; color: var(--color-text);">Analisis Ketimpangan Harga</h3>
+            <p class="text-body-sm" style="margin: 0; line-height: 1.6; color: var(--color-text-muted);">Membandingkan harga satuan dalam workbook terhadap nilai median untuk menemukan penyimpangan mencolok.</p>
+          </article>
+          <article class="rabg-module" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); min-width: 0; border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-white); transition: border-color 180ms ease-out;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-control); background: var(--color-accent-soft); color: var(--color-accent-600);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+              </span>
+              <span class="text-caption" style="color: var(--color-text-muted); font-variant-numeric: tabular-nums;">04</span>
+            </div>
+            <h3 class="text-heading-sm" style="margin: 0; font-family: var(--font-display); letter-spacing: -0.015em; color: var(--color-text);">Komparasi RAB (CCO)</h3>
+            <p class="text-body-sm" style="margin: 0; line-height: 1.6; color: var(--color-text-muted);">Membandingkan RAB awal dan RAB perubahan untuk melihat item yang bertambah, berkurang, atau muncul baru.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section data-node-id="landing.cta" style="position: relative; padding: var(--space-24) var(--space-6); background: var(--color-navy-900); overflow: hidden;">
+      <div class="rabg-grid-field" aria-hidden="true" style="animation-play-state: paused;"></div>
+      <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 70% at 50% 110%, color-mix(in srgb, var(--color-accent-600) 26%, transparent), transparent 70%);" aria-hidden="true"></div>
+      <div class="rabg-hero-split" style="position: relative; max-width: 1240px; margin: 0 auto; align-items: end; gap: var(--space-10);">
+        <div>
+          <h2 class="text-heading-lg" style="margin: 0; font-family: var(--font-display); font-size: var(--text-heading-lg); line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; text-wrap: balance;">
+            Mulai dari berita acara audit yang bisa dipertanggungjawabkan.
+          </h2>
+          <p class="text-body-md" style="margin: var(--space-4) 0 0; max-width: 48ch; line-height: 1.6; color: var(--color-text-inverse-muted);">
+            Impor workbook RAB pertama, jalankan pemeriksaan, dan telusuri setiap temuan sampai sel sumbernya.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+          <a href="#/berkas" class="rabg-btn rabg-btn--primary text-body-md" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-radius: var(--radius-control); background: var(--color-accent-600); color: var(--color-on-accent); font-weight: 600; text-decoration: none;">
+            Buka workspace
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#/laporan" class="rabg-btn rabg-btn--ghost text-body-md" style="display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-radius: var(--radius-control); border: 1px solid var(--color-border-dark); color: var(--color-text-inverse); font-weight: 500; text-decoration: none;">
+            Lihat pratinjau laporan
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer data-node-id="landing.footer" style="padding: var(--space-8) var(--space-6); background: var(--color-navy-800); border-top: 1px solid var(--color-border-dark);">
+      <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);">
+        <div style="display: flex; align-items: center; gap: var(--space-3);">
+          <span aria-hidden="true" style="display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-sm); background: var(--color-accent-600); color: var(--color-on-accent);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/></svg>
+          </span>
+          <span class="text-body-sm" style="font-weight: 600;">RAB Guard</span>
+          <span class="text-caption" style="color: var(--color-text-inverse-muted);">Cost engineering &amp; audit RAB</span>
+        </div>
+        <nav aria-label="Tautan workspace" class="rabg-footer-links" style="display: flex; flex-wrap: wrap; gap: var(--space-5);">
+          <a href="#/overview" class="text-body-sm" style="text-decoration: none;">Ringkasan Proyek</a>
+          <a href="#/berkas" class="text-body-sm" style="text-decoration: none;">Berkas &amp; Pemetaan</a>
+          <a href="#/audit" class="text-body-sm" style="text-decoration: none;">Pemeriksaan &amp; Audit</a>
+          <a href="#/laporan" class="text-body-sm" style="text-decoration: none;">Laporan &amp; Ekspor</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- APPLICATION WORKSPACE SHELL -->
+  <div id="rg-workspace-shell" class="rg-app-shell flex min-h-screen" style="display: none;">
+    <aside class="rg-sidebar sticky top-0 flex h-screen flex-col" aria-label="Navigasi RAB Guard">
+      <div class="rg-sidebar-mobile-bar">
+        <a href="#/" class="brand-area rg-brand-area" style="text-decoration: none;" title="Kembali ke beranda RAB Guard">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+          </div>
+          <div class="brand-titles">
+            <h1>RAB Guard</h1>
+            <p>Cost Engineering</p>
+          </div>
+        </a>
+        <button type="button" class="rg-mobile-nav-toggle" id="btn-mobile-nav-toggle" aria-expanded="false" aria-controls="rg-sidebar-menus">
+          <span>Menu (11)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="rg-sidebar-menus" class="rg-sidebar-menus">
+
+      <div class="rg-sidebar-label">Persiapan</div>
       <nav class="nav-tabs-container rg-sidebar-nav" aria-label="Navigasi utama">
         <div class="nav-tabs" id="main-nav-tabs">
       <button class="tab-btn active" data-tab="tab-ingestion" id="nav-btn-ingestion">
         <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>Berkas &amp; Pemetaan
       </button>
-      <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-ringkasan" id="nav-btn-ringkasan" disabled title="Unggah berkas terlebih dahulu untuk membuka bagian ini">
+      <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-ringkasan" id="nav-btn-ringkasan">
         <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>Ringkasan Proyek
       </button><span class="rg-nav-reason" aria-hidden="true">Unggah berkas terlebih dahulu untuk membuka bagian ini</span></div>
       <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-pekerjaan" id="nav-btn-pekerjaan" disabled title="Unggah berkas terlebih dahulu untuk membuka bagian ini">
         <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span>Daftar Pekerjaan
       </button><span class="rg-nav-reason" aria-hidden="true">Unggah berkas terlebih dahulu untuk membuka bagian ini</span></div>
-      <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-audit" id="nav-btn-audit" disabled title="Unggah berkas terlebih dahulu untuk membuka bagian ini">
-        <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>Pemeriksaan &amp; Audit <span class="tab-badge" id="badge-nav-audit" style="display: none;">0</span>
-      </button><span class="rg-nav-reason" aria-hidden="true">Unggah berkas terlebih dahulu untuk membuka bagian ini</span></div>
-      <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-simulasi" id="nav-btn-simulasi" disabled title="Unggah berkas terlebih dahulu untuk membuka bagian ini">
-        <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span>Simulasi Biaya
-      </button><span class="rg-nav-reason" aria-hidden="true">Unggah berkas terlebih dahulu untuk membuka bagian ini</span></div>
     </div>
       </nav>
 
-      <div class="rg-sidebar-label">ANALISIS TAMBAHAN</div>
+      <div class="rg-sidebar-label">Pemeriksaan</div>
       <nav class="nav-tabs-container rg-sidebar-nav" aria-label="Analisis tambahan">
         <div class="nav-tabs">
+          <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-audit" id="nav-btn-audit" disabled title="Unggah berkas terlebih dahulu untuk membuka bagian ini">
+            <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>Pemeriksaan &amp; Audit <span class="tab-badge" id="badge-nav-audit" style="display: none;">0</span>
+          </button><span class="rg-nav-reason" aria-hidden="true">Unggah berkas terlebih dahulu untuk membuka bagian ini</span></div>
+        </div>
+      </nav>
+
+      <div class="rg-sidebar-label">Analisis biaya</div>
+      <nav class="nav-tabs-container rg-sidebar-nav" aria-label="Analisis biaya">
+        <div class="nav-tabs">
+          <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-simulasi" id="nav-btn-simulasi" disabled title="Unggah berkas terlebih dahulu untuk membuka bagian ini">
+            <span class="rg-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span>Simulasi Biaya
+          </button><span class="rg-nav-reason" aria-hidden="true">Unggah berkas terlebih dahulu untuk membuka bagian ini</span></div>
           <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-unit-consistency" id="nav-btn-unit-consistency" disabled title="Jalankan audit workbook terlebih dahulu">
-            <span class="rg-nav-icon" aria-hidden="true">↔</span>Pengecekan Satuan
+            <span class="rg-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg></span>Pengecekan Satuan
           </button><span class="rg-nav-reason" aria-hidden="true">Jalankan audit workbook terlebih dahulu</span></div>
           <div class="rg-nav-entry"><button class="tab-btn" data-tab="tab-material-logistics" id="nav-btn-material-logistics" disabled title="Jalankan audit workbook terlebih dahulu">
-            <span class="rg-nav-icon" aria-hidden="true">▦</span>Rekap Kebutuhan Material
+            <span class="rg-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Rekap Kebutuhan Material
           </button><span class="rg-nav-reason" aria-hidden="true">Jalankan audit workbook terlebih dahulu</span></div>
           <button class="tab-btn" data-tab="tab-pricing-risk" id="nav-btn-pricing-risk">
-            <span class="rg-nav-icon" aria-hidden="true">↗</span>Analisis Ketimpangan Harga
+            <span class="rg-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><circle cx="10" cy="12" r="1.5"/><circle cx="15" cy="8" r="1.5"/><circle cx="18" cy="15" r="1.5"/></svg></span>Analisis Ketimpangan Harga
           </button>
           <button class="tab-btn" data-tab="tab-rab-comparison" id="nav-btn-rab-comparison">
-            <span class="rg-nav-icon" aria-hidden="true">⇄</span>Komparasi RAB (CCO)
+            <span class="rg-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg></span>Komparasi RAB (CCO)
           </button>
+        </div>
+      </nav>
+
+      <div class="rg-sidebar-label">Keluaran</div>
+      <nav class="nav-tabs-container rg-sidebar-nav" aria-label="Keluaran">
+        <div class="nav-tabs">
           <button class="tab-btn" data-tab="tab-reporting" id="nav-btn-reporting">
-            <span class="rg-nav-icon" aria-hidden="true">▤</span>Laporan &amp; Ekspor
+            <span class="rg-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span>Laporan &amp; Ekspor
           </button>
         </div>
       </nav>
@@ -75,16 +571,21 @@
         <div class="rg-local-status"><span class="dot"></span> Mode lokal</div>
         <p>Ruang kerja pemeriksaan RAB</p>
       </div>
+      </div><!-- /#rg-sidebar-menus -->
     </aside>
 
     <div class="rg-main-column flex min-h-screen min-w-0 flex-1 flex-col">
-      <header class="app-header rg-topbar bg-slate-900 text-amber-50">
+      <header class="app-header rg-topbar">
         <div class="rg-topbar-title">
-          <span class="rg-eyebrow text-amber-200">CONSTRUCTION COST REVIEW</span>
-          <h1 class="text-3xl font-bold">Workspace RAB</h1>
-          <p class="text-sm text-amber-200">Tinjau data, hitungan, dan temuan dalam satu alur kerja.</p>
+          <span class="rg-eyebrow">RAB Guard &middot; Cost Engineering Workspace</span>
+          <h1>Workspace RAB</h1>
+          <p>Tinjau data, hitungan, dan temuan dalam satu alur kerja.</p>
         </div>
         <div class="header-badges">
+          <a href="#/" class="rg-btn-home" title="Kembali ke halaman utama">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Beranda
+          </a>
           <span class="badge badge-status-ok" id="active-doc-badge" style="display: none;">
             <span class="dot"></span> <span id="active-doc-name">Dokumen Aktif</span>
           </span>
@@ -98,24 +599,24 @@
 
     <!-- TAB 1: Ingestion & Setup -->
     <section class="tab-panel active" id="tab-ingestion">
-      <div class="rg-page-heading">
+      <div class="rg-page-heading ingestion-header">
         <div>
           <span class="rg-eyebrow">RAB GUARD / WORKSPACE</span>
           <h2>Berkas & Pemetaan</h2>
-          <p>Unggah workbook RAB untuk memeriksa seluruh worksheet dan menjalankan audit terkonsolidasi.</p>
+          <p>Unggah workbook RAB untuk memeriksa seluruh worksheet, memverifikasi struktur, dan menjalankan audit terkonsolidasi.</p>
         </div>
       </div>
 
-      <!-- Compact workspace introduction -->
-      <div class="banner banner-success rg-welcome-panel">
+      <!-- Compact engineering workflow strip -->
+      <div class="ingestion-intro rg-welcome-panel">
         <div class="rg-welcome-copy">
-          <h2 class="welcome-title">Periksa RAB dengan lebih terarah.</h2>
-          <p class="welcome-desc">Tinjau perhitungan, formula, kode pekerjaan, dan satuan dalam satu alur pemeriksaan.</p>
+          <h3 class="welcome-title">Alur Impor &amp; Inspeksi Workbook</h3>
+          <p class="welcome-desc">Tinjau struktur worksheet, deteksi header, pemetaan kolom kanonikal, dan validasi sebelum audit.</p>
         </div>
         <ul class="welcome-benefits">
-          <li>Pemeriksaan perhitungan</li>
-          <li>Penelusuran formula</li>
-          <li>Konsistensi kode dan satuan</li>
+          <li>Deteksi otomatis seluruh sheet</li>
+          <li>Pemetaan kolom kanonikal</li>
+          <li>Pemrosesan lokal di browser</li>
         </ul>
       </div>
 
@@ -123,7 +624,7 @@
       <div class="upload-dropzone rg-dropzone" id="universal-dropzone">
         <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 32V8m0 0-9 9m9-9 9 9M9 30v8a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4v-8"/></svg></div>
         <div class="upload-title">Tarik &amp; Letakkan Berkas Excel RAB ke Sini</div>
-        <div class="upload-hint">Format yang didukung: .xlsx, .xlsm, .xls &bull; Maks. 50 MB &bull; Pemrosesan dilakukan di browser</div>
+        <div class="upload-hint">Format yang didukung: .xlsx, .xlsm, .xls, .xlsb &bull; Maks. 50 MB &bull; Pemrosesan lokal di browser</div>
         <input type="file" id="universal-file-input" accept=".xlsx,.xlsm,.xls,.xlsb" style="display: none;">
         <button type="button" class="tab-btn active" id="btn-browse-file" style="margin: 0 auto; cursor: pointer; padding: 10px 24px; font-weight: 700;">
           Pilih Berkas Excel dari Komputer
@@ -131,21 +632,21 @@
       </div>
 
       <!-- Ingestion Stage 2: Inspection & Mapping Interface (Shown after file or demo selected) -->
-      <div id="ingestion-stage-2" style="display: none; border-top: 2px dashed var(--border-strong); padding-top: 28px; margin-top: 28px;">
-        
+      <div id="ingestion-stage-2" style="display: none;">
+
         <!-- Live File Info Box -->
         <div class="project-meta-box" id="universal-meta-box">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div class="ingestion-meta-top">
             <div>
-              <h2 class="project-meta-title" id="universal-filename">Nama Berkas</h2>
+              <h3 class="project-meta-title" id="universal-filename">Nama Berkas</h3>
               <p class="project-meta-desc" id="universal-file-info">Ukuran berkas, jumlah sheet</p>
             </div>
             <div>
               <span class="badge badge-status-ok">Workbook Berhasil Dibaca</span>
             </div>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <p id="workbook-confirmation-status" role="status" style="margin: 0; font-size: 13px; color: var(--text-muted);">Pilih atau tinjau sheet sebelum melanjutkan.</p>
+          <div class="ingestion-meta-actions">
+            <p id="workbook-confirmation-status" role="status">Pilih atau tinjau sheet sebelum melanjutkan.</p>
             <button type="button" class="tab-btn active" id="btn-confirm-workbook" disabled style="cursor: pointer; padding: 9px 18px; font-weight: 700;">
               AUDIT SELURUH WORKBOOK
             </button>
@@ -153,12 +654,12 @@
         </div>
 
         <!-- Workbook Sheets & Roles Table -->
-        <div class="table-container" id="universal-sheets-container">
-          <div class="table-header-bar">
-            <h3 class="table-header-title">1. Lembar Kerja (Worksheets) Terdeteksi</h3>
+        <div class="ingestion-section" id="universal-sheets-container">
+          <div class="ingestion-section-header">
+            <h3 class="table-header-title">1. Inventaris Lembar Kerja (Worksheets)</h3>
             <span class="badge badge-offline">Inspeksi Struktur</span>
           </div>
-          <p id="sheet-selection-notice" role="status" style="padding: 0 16px; color: var(--text-muted);"></p>
+          <p id="sheet-selection-notice" role="status"></p>
           <div class="table-responsive">
             <table class="data-table" id="table-universal-sheets">
               <thead>
@@ -177,12 +678,12 @@
         </div>
 
         <!-- Sample Rows Sheet Preview Table -->
-        <div class="table-container" id="universal-preview-container">
-          <div class="table-header-bar">
+        <div class="ingestion-section" id="universal-preview-container">
+          <div class="ingestion-section-header">
             <h3 class="table-header-title">2. Pratinjau Data: <span id="preview-sheet-name">-</span> (15 Baris Pertama)</h3>
             <span class="badge badge-frozen">Read-Only Preview</span>
           </div>
-          <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
+          <div class="table-responsive" style="max-height: 280px;">
             <table class="data-table" id="table-universal-preview">
               <thead id="thead-universal-preview"></thead>
               <tbody id="tbody-universal-preview"></tbody>
@@ -191,22 +692,22 @@
         </div>
 
         <!-- Column Mapping Interface -->
-        <div class="project-meta-box" id="universal-mapping-container" style="background: #ffffff; border: 1px solid var(--border);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <div class="ingestion-section" id="universal-mapping-container">
+          <div class="ingestion-mapping-toolbar">
             <div>
-              <h3 style="font-size: 16px; font-weight: 700; color: var(--primary);">3. Konfigurasi Pemetaan Kolom Kanonikal</h3>
-              <p style="font-size: 13px; color: var(--text-muted);" id="mapping-header-info">Deteksi baris header otomatis</p>
-              <div id="header-correction-controls" style="display: none; margin-top: 8px;">
+              <h3 class="table-header-title">3. Konfigurasi Pemetaan Kolom Kanonikal</h3>
+              <p id="mapping-header-info">Deteksi baris header otomatis</p>
+              <div id="header-correction-controls" style="display: none;">
                 <label for="header-row-choice" style="font-size: 13px;">Baris header:</label>
                 <select id="header-row-choice" aria-label="Pilih baris header"></select>
                 <button type="button" class="sample-btn" id="btn-confirm-header-row">Gunakan Baris Ini</button>
               </div>
             </div>
-            <div>
-              <button type="button" class="tab-btn active" id="btn-run-universal-audit" disabled style="font-weight: 700; cursor: pointer; padding: 10px 24px; font-size: 14px; background: #0f766e;">
-                ✓ Konfirmasi Pemetaan &amp; Jalankan Audit
+            <div class="ingestion-mapping-cta">
+              <button type="button" class="tab-btn active" id="btn-run-universal-audit" disabled style="font-weight: 600; cursor: pointer; padding: 10px 24px; font-size: 14px;">
+                Konfirmasi Pemetaan &amp; Jalankan Audit
               </button>
-              <p id="mapping-action-status" role="status" style="margin: 8px 0 0; max-width: 360px; font-size: 12px; color: var(--text-muted);">Konfirmasi workbook dan selesaikan pemetaan wajib untuk menjalankan audit.</p>
+              <p id="mapping-action-status" role="status">Konfirmasi workbook dan selesaikan pemetaan wajib untuk menjalankan audit.</p>
             </div>
           </div>
           <div class="table-responsive">
@@ -237,27 +738,32 @@
           <p>Ikhtisar nilai anggaran, data pekerjaan, dan kondisi workbook yang sedang diperiksa.</p>
         </div>
       </div>
-      
+      <div class="summary-empty-state" id="summary-empty-state" role="status" aria-live="polite">
+        <h3>Belum ada workbook yang diaudit</h3>
+        <p>Unggah workbook RAB dan jalankan audit untuk melihat nilai hitung ulang, cakupan worksheet, temuan, dan waktu pembaruan.</p>
+        <button class="rg-btn rg-btn-primary" type="button" id="btn-summary-open-ingestion">Buka Berkas &amp; Pemetaan</button>
+      </div>
+      <div id="summary-loaded-content" hidden>
       <!-- Project Metadata Card -->
       <div class="project-meta-box">
-        <h2 class="project-meta-title" id="meta-summary-project">Nama Dokumen</h2>
-        <p class="project-meta-desc">Dokumen Rencana Anggaran Biaya (RAB) yang sedang aktif diinspeksi.</p>
+        <h2 class="project-meta-title" id="meta-summary-project">Ringkasan belum tersedia</h2>
+        <p class="project-meta-desc" id="meta-summary-workbook">Selesaikan audit workbook untuk menampilkan ringkasan proyek.</p>
         <div class="meta-grid">
           <div class="meta-item">
-            <span class="meta-label">Lembar Kerja Terpilih</span>
+            <span class="meta-label">Cakupan Worksheet</span>
             <span class="meta-val" id="meta-summary-sheet">-</span>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Waktu Audit Mandiri</span>
-            <span class="meta-val" id="meta-summary-date">-</span>
+            <span class="meta-label">Item Pekerjaan / Subtotal</span>
+            <span class="meta-val" id="kpi-total-items">-</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">Skor Kelengkapan Struktur</span>
             <span class="meta-val" id="meta-summary-score" style="color: var(--color-success); font-weight: 700;">—</span>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Toleransi Matematis</span>
-            <span class="meta-val">Rp0,01</span>
+            <span class="meta-label">Status Integritas Data</span>
+            <span class="meta-val" id="kpi-integritas-status">-</span>
           </div>
         </div>
       </div>
@@ -265,14 +771,18 @@
       <!-- KPI Summary Cards -->
       <div class="grid-cards gap-4" style="margin-bottom: 24px;">
         <div class="card border-t-4 border-[var(--primary)] bg-white shadow-sm">
-          <div class="card-title">Total Hitung Ulang (Volume × Harga)</div>
+          <div class="summary-card-heading">
+            <div class="card-title">Total Hitung Ulang (Volume × Harga)</div>
+            <button class="rg-btn" type="button" id="btn-summary-refresh" disabled aria-label="Muat ulang ringkasan dari penyimpanan proyek">Muat ulang</button>
+          </div>
           <div class="card-value" id="kpi-total-anggaran" style="font-size: 18px; color: var(--primary);">-</div>
           <div class="card-subtitle">Jumlah sumber dan cakupan hitung ulang ditampilkan di bawah</div>
+          <div class="summary-refresh-status" id="summary-refresh-status" role="status" aria-live="polite"></div>
         </div>
         <div class="card" style="border-top: 4px solid #0284c7;">
-          <div class="card-title">Item Pekerjaan</div>
-          <div class="card-value" id="kpi-total-items">-</div>
-          <div class="card-subtitle">Baris pekerjaan teridentifikasi</div>
+          <div class="card-title">Worksheet dalam Workbook</div>
+          <div class="card-value" id="kpi-total-sheets">-</div>
+          <div class="card-subtitle">Total dan jumlah yang diproses</div>
         </div>
         <div class="card" style="border-top: 4px solid var(--color-tinjau);">
           <div class="card-title">Temuan Pemeriksaan</div>
@@ -280,9 +790,9 @@
           <div class="card-subtitle">Anomali &amp; deviasi formula</div>
         </div>
         <div class="card" style="border-top: 4px solid var(--color-success);">
-          <div class="card-title">Status Integritas Data</div>
-          <div class="card-value" id="kpi-integritas-status" style="font-size: 15px; font-weight: 700;">MEMERIKSA</div>
-          <div class="card-subtitle">Berdasarkan aturan pemeriksaan aktif</div>
+          <div class="card-title">Pembaruan Terakhir</div>
+          <div class="card-value" id="meta-summary-date" style="font-size: 16px;">-</div>
+          <div class="card-subtitle">Waktu audit terakhir pada workbook aktif</div>
         </div>
       </div>
 
@@ -306,6 +816,7 @@
         </div>
       </div>
 
+      </div>
     </section>
 
     <!-- TAB 3: Normalized Work Items (Daftar Pekerjaan) -->
@@ -317,7 +828,7 @@
           <p>Telusuri item hasil normalisasi dan periksa kembali nilai per baris.</p>
         </div>
       </div>
-      <div class="table-container">
+      <div class="findings-section"><div class="table-container">
         <div class="table-header-bar" style="flex-wrap: wrap; gap: 12px;">
           <div>
             <h3 class="table-header-title">Daftar Item Pekerjaan Kanonikal</h3>
@@ -371,16 +882,17 @@
         </div>
       </div>
 
-      <div class="table-container" id="univ-audit-report-summary" style="padding: 16px; margin-bottom: 20px;">
+      <div class="audit-overview" id="univ-audit-report-summary">
+        <!-- Summary cards (report summary + metric cards) -->
         <h3 class="table-header-title" style="margin: 0 0 12px;">Ringkasan Laporan Audit</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px;">
+        <div class="audit-overview-grid">
           <div><small>Workbook</small><div id="univ-report-filename">Belum ada workbook</div></div>
-          <div><small>Lembar terpilih</small><div id="univ-report-sheet">-</div></div>
-          <div><small>Item pekerjaan</small><div id="univ-report-items">-</div></div>
-          <div><small>Cakupan perhitungan</small><div id="univ-report-coverage">-</div></div>
+          <div><small>Cakupan Lembar</small><div id="univ-report-sheet">-</div></div>
           <div><small>Jumlah impor (nilai sumber)</small><div id="univ-report-imported">-</div></div>
           <div><small>Jumlah hitung ulang</small><div id="univ-report-recalculated">-</div></div>
-          <div><small>Selisih item pembanding (hitung ulang − sumber)</small><div id="univ-report-difference">-</div></div>
+          <div><small>Item pekerjaan</small><div id="univ-report-items">-</div></div>
+          <div class="audit-overview-wide"><small>Cakupan perhitungan</small><div id="univ-report-coverage">-</div></div>
+          <div class="audit-overview-wide"><small>Selisih item pembanding (hitung ulang − sumber)</small><div id="univ-report-difference">-</div></div>
         </div>
         <p id="univ-report-workbook-coverage" role="status" style="margin: 12px 0 0; font-size: 13px;"></p>
         <ul id="univ-report-unresolved-sheets" style="margin: 4px 0 0; padding-left: 20px;"></ul>
@@ -411,38 +923,36 @@
       </div>
 
       <!-- Audit Findings Table -->
-      <div class="table-container">
-        <div class="table-header-bar" style="flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <h3 class="table-header-title">Daftar Temuan Hasil Audit Transparan</h3>
-            <div class="audit-filter-pills">
-              <button type="button" class="filter-pill active" data-univ-filter="all">Semua (<span id="pill-univ-count-all">0</span>)</button>
-              <button type="button" class="filter-pill" data-univ-filter="error">Error (<span id="pill-univ-count-error">0</span>)</button>
-              <button type="button" class="filter-pill" data-univ-filter="warning">Warning (<span id="pill-univ-count-warning">0</span>)</button>
-              <button type="button" class="filter-pill" data-univ-filter="info">Info (<span id="pill-univ-count-info">0</span>)</button>
-            </div>
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <span id="univ-audit-filtered-count" aria-live="polite" style="font-size: 12px; color: var(--text-muted);">0 / 0 temuan</span>
-            <input type="text" id="univ-audit-search" aria-label="Cari temuan audit" placeholder="Cari item / aturan / sel..." style="padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;">
-            <label for="univ-audit-sort" style="font-size: 12px;">Urutkan</label>
-            <select id="univ-audit-sort" aria-label="Urutkan temuan audit" style="padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;">
-              <option value="source">Lokasi sumber</option>
-              <option value="severity">Keparahan</option>
-              <option value="original">Urutan temuan</option>
-            </select>
-            <select id="univ-audit-sheet-filter" aria-label="Filter worksheet sumber" style="padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;" disabled>
-              <option value="all">Semua worksheet</option>
-            </select>
-            <select id="univ-audit-division-filter" aria-label="Filter divisi pekerjaan" style="padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;" disabled>
-              <option value="all">Semua divisi</option>
-            </select>
-            <button type="button" class="tab-btn" id="btn-export-univ-audit" style="cursor: pointer;">📥 Unduh CSV Temuan</button>
-            <button type="button" class="tab-btn" id="btn-export-univ-related-items" style="cursor: pointer;">📥 Unduh CSV Item Terkait</button>
-            <button type="button" class="tab-btn" id="btn-export-univ-canonical" style="cursor: pointer;">📥 Unduh CSV Kanonikal</button>
+      <div class="findings-section"><div class="table-container">
+        <div class="findings-header">
+          <h3 class="table-header-title">Daftar Temuan Hasil Audit Transparan</h3>
+          <div class="audit-filter-pills">
+            <button type="button" class="filter-pill active" data-univ-filter="all">Semua (<span id="pill-univ-count-all">0</span>)</button>
+            <button type="button" class="filter-pill" data-univ-filter="error">Error (<span id="pill-univ-count-error">0</span>)</button>
+            <button type="button" class="filter-pill" data-univ-filter="warning">Warning (<span id="pill-univ-count-warning">0</span>)</button>
+            <button type="button" class="filter-pill" data-univ-filter="info">Info (<span id="pill-univ-count-info">0</span>)</button>
           </div>
         </div>
-        <div class="table-responsive" style="max-height: 520px; overflow-y: auto;">
+        <div class="findings-toolbar">
+          <span id="univ-audit-filtered-count" aria-live="polite" style="font-size: 12px; color: var(--text-muted);">0 / 0 temuan</span>
+          <input type="text" id="univ-audit-search" aria-label="Cari temuan audit" placeholder="Cari item / aturan / sel..." style="padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;">
+          <label for="univ-audit-sort" style="font-size: 12px;">Urutkan</label>
+          <select id="univ-audit-sort" aria-label="Urutkan temuan audit" style="padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;">
+            <option value="source">Lokasi sumber</option>
+            <option value="severity">Keparahan</option>
+            <option value="original">Urutan temuan</option>
+          </select>
+          <select id="univ-audit-sheet-filter" aria-label="Filter worksheet sumber" style="padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;" disabled>
+            <option value="all">Semua worksheet</option>
+          </select>
+          <select id="univ-audit-division-filter" aria-label="Filter divisi pekerjaan" style="padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px;" disabled>
+            <option value="all">Semua divisi</option>
+          </select>
+          <button type="button" class="tab-btn" id="btn-export-univ-audit" style="cursor: pointer;">Unduh CSV Temuan</button>
+          <button type="button" class="tab-btn" id="btn-export-univ-related-items" style="cursor: pointer;">Unduh CSV Item Terkait</button>
+          <button type="button" class="tab-btn" id="btn-export-univ-canonical" style="cursor: pointer;">Unduh CSV Kanonikal</button>
+        </div>
+        <div class="table-responsive" style="max-height: 520px; overflow: auto;">
           <table class="data-table" id="table-univ-findings">
             <thead>
               <tr>
@@ -461,10 +971,20 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </div></div>
 
       <!-- Embedded XLSX Source Viewer -->
-      <div id="audit-source-viewer" style="margin-top: 24px; min-height: 420px;"></div>
+      <div class="viewer-header">
+        <div>
+          <h3 class="table-header-title">Sumber Excel – Penelusuran Sel</h3>
+          <p class="viewer-subtitle">Klik baris atau tag lokasi pada tabel temuan untuk menyorot sel sumber.</p>
+        </div>
+        <div class="viewer-meta-pills">
+          <span id="viewer-workbook-name" class="viewer-meta-pill">Workbook: <strong id="viewer-workbook">Belum ada workbook</strong></span>
+          <span id="viewer-worksheet-name" class="viewer-meta-pill">Sheet: <strong id="viewer-worksheet">-</strong></span>
+        </div>
+      </div>
+      <div id="audit-source-viewer" style="margin-top: 8px; min-height: 420px;"></div>
 
     </section>
 
@@ -626,7 +1146,7 @@
       </div>
 
       <!-- Pareto Top 10 Table -->
-      <div class="table-container">
+      <div class="findings-section"><div class="table-container">
         <div class="table-header-bar">
           <div>
             <h4 style="font-size: 14px; font-weight: 700; color: var(--text-main);">Analisis Pareto: 10 Item Penentu Biaya Terbesar (Top Cost Drivers)</h4>
@@ -789,8 +1309,8 @@
             <p style="font-size: 13px; color: var(--text-muted);">Unduh data masukan untuk dikirimkan kepada pengembang atau disimpan sebagai arsip peninjauan.</p>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button type="button" class="tab-btn" id="btn-export-feedback-json" style="cursor: pointer;">📥 Unduh JSON Feedback</button>
-            <button type="button" class="tab-btn" id="btn-export-feedback-csv" style="cursor: pointer;">📥 Unduh CSV Feedback</button>
+            <button type="button" class="tab-btn" id="btn-export-feedback-json" style="cursor: pointer;">Unduh JSON Feedback</button>
+            <button type="button" class="tab-btn" id="btn-export-feedback-csv" style="cursor: pointer;">Unduh CSV Feedback</button>
           </div>
         </div>
       </div>
@@ -838,6 +1358,7 @@
 <script src="js/project-storage.js"></script>
 <script src="js/project-snapshot.js"></script>
 <script src="js/project-manager.js"></script>
+<script src="js/ui/landing-controller.js"></script>
 <script>
 (function () {
   function bootProjectWorkspace() {

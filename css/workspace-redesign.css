@@ -1,0 +1,650 @@
+/* RAB Guard workspace visual system
+   Shared presentation only. Keep tab IDs, engine-owned content and source evidence intact. */
+
+#rg-workspace-shell {
+  grid-template-areas: "sidebar main";
+  grid-template-columns: 256px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+  align-items: start;
+  background: var(--color-workspace);
+}
+
+#rg-workspace-shell .rg-sidebar {
+  position: sticky;
+  top: 0;
+  width: 256px;
+  min-width: 256px;
+  height: 100vh;
+  height: 100svh;
+  max-height: 100vh;
+  max-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 22%) transparent;
+  padding: 18px 12px 12px;
+}
+
+#rg-workspace-shell .rg-sidebar-label {
+  margin: 16px 9px 6px;
+  color: rgb(255 255 255 / 62%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#rg-workspace-shell .rg-sidebar-nav .nav-tabs {
+  gap: 2px;
+}
+
+#rg-workspace-shell .rg-sidebar-nav .tab-btn {
+  min-height: 38px;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#rg-workspace-shell .rg-nav-icon,
+#rg-workspace-shell .rg-nav-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+#rg-workspace-shell .rg-sidebar-nav .tab-btn.active {
+  border-color: rgb(49 94 234 / 26%);
+  border-left-color: var(--color-accent-500);
+  background: rgb(49 94 234 / 16%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+
+#rg-workspace-shell .rg-sidebar-nav .tab-btn[disabled] {
+  opacity: 0.68;
+  pointer-events: auto;
+}
+
+#rg-workspace-shell .rg-sidebar-nav .rg-nav-reason {
+  max-height: 13px;
+  margin: 0 8px 3px 36px;
+  overflow: hidden;
+  color: rgb(159 176 208 / 66%);
+  font-size: 10px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#rg-workspace-shell .rg-sidebar-utility {
+  margin-top: 16px;
+  padding-top: 10px;
+}
+
+#rg-workspace-shell .rg-sidebar-footer {
+  margin-top: 8px;
+  padding-top: 9px;
+}
+
+#rg-workspace-shell .rg-local-status .dot {
+  box-shadow: none;
+}
+
+#rg-workspace-shell .rg-main-column {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--color-workspace);
+}
+
+#rg-workspace-shell .app-header.rg-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 58px;
+  margin: 0;
+  padding: 10px 28px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-dark);
+  background: var(--color-navy-900);
+  color: var(--color-text-inverse);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#rg-workspace-shell .rg-topbar-title {
+  gap: 0;
+  margin: 0 auto 0 0;
+}
+
+#rg-workspace-shell .rg-topbar-title .rg-eyebrow {
+  color: var(--color-text-inverse-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#rg-workspace-shell .rg-topbar .header-badges {
+  gap: 8px;
+}
+
+#rg-workspace-shell .rg-topbar #active-doc-badge {
+  max-width: min(460px, 42vw);
+  overflow: hidden;
+  border-color: var(--color-border-dark);
+  background: var(--color-navy-800);
+  color: var(--color-text-inverse);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#rg-workspace-shell .rg-topbar #btn-switch-doc,
+#rg-workspace-shell .rg-topbar .rg-btn-home {
+  min-height: 36px;
+  border-color: var(--color-border-dark);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-inverse);
+  transition: color 140ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+#rg-workspace-shell .rg-topbar #btn-switch-doc:hover,
+#rg-workspace-shell .rg-topbar .rg-btn-home:hover {
+  border-color: var(--color-focus);
+  background: rgb(255 255 255 / 8%);
+  color: var(--color-text-inverse);
+}
+
+#rg-workspace-shell .rg-content {
+  width: min(100%, 1640px);
+  max-width: 1640px;
+  padding: 28px clamp(20px, 2.2vw, 36px) 48px;
+}
+
+#rg-workspace-shell .rg-page-heading {
+  margin: 0 0 22px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#rg-workspace-shell .rg-page-heading .rg-eyebrow,
+#rg-workspace-shell .rg-content > .rg-eyebrow {
+  margin-bottom: 6px;
+  color: var(--color-accent-500);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+#rg-workspace-shell .rg-page-heading h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+#rg-workspace-shell .rg-page-heading p {
+  max-width: 72ch;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#rg-workspace-shell .rg-content .card,
+#rg-workspace-shell .rg-content .project-meta-box,
+#rg-workspace-shell .rg-content .table-container,
+#rg-workspace-shell .rg-content [class*="panel"],
+#rg-workspace-shell .rg-content [id$="results"] {
+  border-color: var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(7 18 46 / 4%);
+}
+
+#rg-workspace-shell .rg-content .card,
+#rg-workspace-shell .rg-content .project-meta-box {
+  padding: 18px;
+}
+
+#rg-workspace-shell .rg-content .card-title,
+#rg-workspace-shell .rg-content .meta-label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#rg-workspace-shell .rg-content .card-value {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+}
+
+#rg-workspace-shell .rg-content .grid-cards {
+  gap: 12px;
+}
+
+#rg-workspace-shell .rg-content .table-responsive,
+#rg-workspace-shell .rg-content .table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+#rg-workspace-shell .rg-content .data-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#rg-workspace-shell .rg-content .data-table th {
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-border);
+  background: #f0f4f9;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#rg-workspace-shell .rg-content .data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+#rg-workspace-shell .rg-content .data-table tbody tr:nth-child(even) {
+  background: #f8faff;
+}
+
+#rg-workspace-shell .rg-content .data-table tbody tr:hover {
+  background: var(--color-accent-soft);
+}
+
+#rg-workspace-shell .rg-content :is(input:not([type="file"]):not([type="range"]), select, textarea) {
+  border-radius: 7px;
+}
+
+#rg-workspace-shell .rg-content :is(button, .tab-btn, input[type="file"]::file-selector-button) {
+  transition: color 140ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+#rg-workspace-shell .rg-content button:not(:disabled):hover {
+  transform: none;
+}
+
+#rg-workspace-shell .rg-content button:not(:disabled):active {
+  transform: scale(0.99);
+}
+
+#rg-workspace-shell .rg-content :is(button, a, input, select, textarea):focus-visible,
+#rg-workspace-shell .rg-sidebar :is(button, a):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+#rg-workspace-shell #tab-ingestion .ingestion-header {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+#rg-workspace-shell #tab-ingestion .ingestion-header h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 600;
+}
+
+#rg-workspace-shell #tab-ingestion .ingestion-header p {
+  max-width: 76ch;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#rg-workspace-shell #tab-ingestion .ingestion-intro {
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-left-width: 3px;
+}
+
+#rg-workspace-shell #tab-ingestion .welcome-title,
+#rg-workspace-shell #tab-ingestion .ingestion-section-header h3 {
+  font-weight: 600;
+}
+
+#rg-workspace-shell #tab-ingestion .welcome-benefits li {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+#rg-workspace-shell #tab-ingestion #universal-dropzone {
+  min-height: 228px;
+  padding: 34px 24px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+#rg-workspace-shell #tab-ingestion #universal-dropzone #btn-browse-file {
+  box-shadow: none;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+#rg-workspace-shell #tab-ingestion #universal-dropzone #btn-browse-file:hover {
+  box-shadow: none;
+}
+
+#rg-workspace-shell #tab-ingestion .ingestion-section,
+#rg-workspace-shell #tab-ingestion #universal-meta-box {
+  border-radius: 10px;
+}
+
+#rg-workspace-shell #ingestion-stage-2[style*="display: block"] {
+  display: grid !important;
+  grid-template-areas:
+    "workbook workbook"
+    "sheets sheets"
+    "preview preview"
+    "mapping mapping";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+#rg-workspace-shell #ingestion-stage-2 #universal-meta-box { grid-area: workbook; margin: 0; }
+#rg-workspace-shell #ingestion-stage-2 #universal-sheets-container { grid-area: sheets; margin: 0; }
+#rg-workspace-shell #ingestion-stage-2 #universal-preview-container { grid-area: preview; margin: 0; }
+#rg-workspace-shell #ingestion-stage-2 #universal-mapping-container { grid-area: mapping; margin: 0; }
+#rg-workspace-shell #table-universal-sheets {
+  width: 100%;
+  table-layout: fixed;
+}
+#rg-workspace-shell #table-universal-sheets th:nth-child(1) { width: 13%; }
+#rg-workspace-shell #table-universal-sheets th:nth-child(2) { width: 15%; }
+#rg-workspace-shell #table-universal-sheets th:nth-child(3) { width: 15%; }
+#rg-workspace-shell #table-universal-sheets th:nth-child(4) { width: 20%; }
+#rg-workspace-shell #table-universal-sheets th:nth-child(5) { width: 12%; }
+#rg-workspace-shell #table-universal-sheets th:nth-child(6) { width: 25%; }
+#rg-workspace-shell #table-universal-mapping { min-width: 0; table-layout: fixed; }
+#rg-workspace-shell #table-universal-mapping th,
+#rg-workspace-shell #table-universal-mapping td { overflow-wrap: anywhere; }
+#rg-workspace-shell #universal-mapping-container .table-responsive {
+  max-height: none;
+  overflow: visible;
+}
+
+#rg-workspace-shell .sv-container {
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(7 18 46 / 7%);
+}
+
+#rg-workspace-shell .sv-header {
+  background: var(--color-navy-900);
+}
+
+@media (max-width: 1080px) {
+  #rg-workspace-shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  #rg-workspace-shell .rg-sidebar {
+    width: 240px;
+    min-width: 240px;
+  }
+  #rg-workspace-shell .rg-content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  #rg-workspace-shell #ingestion-stage-2[style*="display: block"] {
+    grid-template-areas: "workbook" "sheets" "preview" "mapping";
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #rg-workspace-shell {
+    grid-template-areas: "sidebar" "main";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  #rg-workspace-shell .rg-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 8px 16px;
+  }
+  #rg-workspace-shell .rg-sidebar-mobile-bar {
+    min-height: 48px;
+  }
+  #rg-workspace-shell .rg-sidebar-menus {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 65;
+    display: none;
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px 16px 14px;
+    border-bottom: 1px solid var(--color-border-dark);
+    background: var(--color-navy-900);
+    box-shadow: 0 10px 22px rgb(7 18 46 / 18%);
+  }
+  #rg-workspace-shell .rg-sidebar-menus.is-open {
+    display: flex;
+  }
+  #rg-workspace-shell .rg-main-column {
+    min-height: 0;
+  }
+  #rg-workspace-shell .app-header.rg-topbar {
+    position: relative;
+    min-height: 50px;
+    padding: 8px 16px;
+  }
+  #rg-workspace-shell .rg-content {
+    padding: 22px 20px 36px;
+  }
+  #rg-workspace-shell #tab-ingestion .ingestion-intro {
+    align-items: flex-start;
+  }
+  #rg-workspace-shell #ingestion-stage-2[style*="display: block"] {
+    grid-template-areas: "workbook" "sheets" "preview" "mapping";
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  #rg-workspace-shell .rg-sidebar {
+    padding: 6px 12px;
+  }
+  #rg-workspace-shell .rg-brand-area {
+    min-height: 44px;
+    padding: 2px 2px;
+  }
+  #rg-workspace-shell .rg-brand-area .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+  #rg-workspace-shell .rg-mobile-nav-toggle {
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 7px;
+  }
+  #rg-workspace-shell .app-header.rg-topbar {
+    min-height: 48px;
+    padding: 8px 12px;
+  }
+  #rg-workspace-shell .rg-topbar-title .rg-eyebrow {
+    font-size: 11px;
+  }
+  #rg-workspace-shell .rg-topbar .header-badges {
+    width: auto;
+    margin-left: auto;
+  }
+  #rg-workspace-shell .rg-topbar #active-doc-badge {
+    max-width: 42vw;
+    padding: 5px 8px;
+  }
+  #rg-workspace-shell .rg-topbar .rg-btn-home {
+    min-height: 32px;
+    padding: 5px 8px;
+  }
+  #rg-workspace-shell .rg-content {
+    padding: 18px 12px 28px;
+  }
+  #rg-workspace-shell .rg-page-heading {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+  #rg-workspace-shell .rg-content .card,
+  #rg-workspace-shell .rg-content .project-meta-box {
+    padding: 14px;
+  }
+  #rg-workspace-shell .rg-content #tab-ringkasan .grid-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #rg-workspace-shell .rg-content .data-table {
+    min-width: 680px;
+  }
+  #rg-workspace-shell #tab-ingestion .ingestion-intro {
+    padding: 14px;
+  }
+  #rg-workspace-shell #tab-ingestion #universal-dropzone {
+    min-height: 200px;
+    padding: 24px 14px;
+  }
+  #rg-workspace-shell #tab-ingestion #btn-browse-file {
+    width: 100%;
+    max-width: 320px;
+  }
+  #rg-workspace-shell #table-universal-mapping {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  #rg-workspace-shell #table-universal-mapping thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #rg-workspace-shell #table-universal-mapping tbody {
+    display: grid;
+    gap: 8px;
+  }
+  #rg-workspace-shell #table-universal-mapping tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 9px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-white);
+  }
+  #rg-workspace-shell #table-universal-mapping tbody td {
+    display: block;
+    min-width: 0;
+    padding: 2px 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+  }
+  #rg-workspace-shell #table-universal-mapping tbody td:nth-child(1) {
+    color: var(--color-text);
+  }
+  #rg-workspace-shell #table-universal-mapping tbody td:nth-child(2) select {
+    width: 100%;
+    max-width: 100%;
+  }
+  #rg-workspace-shell #table-universal-mapping tbody td:nth-child(3)::before,
+  #rg-workspace-shell #table-universal-mapping tbody td:nth-child(4)::before {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--color-text-muted);
+    font-size: 10px;
+    font-weight: 500;
+  }
+  #rg-workspace-shell #table-universal-mapping tbody td:nth-child(3)::before { content: "Header asli Excel"; }
+  #rg-workspace-shell #table-universal-mapping tbody td:nth-child(4)::before { content: "Status"; }
+  #rg-workspace-shell #universal-mapping-container .table-responsive {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 390px) {
+  #rg-workspace-shell .app-header.rg-topbar {
+    min-height: 42px;
+    padding: 5px 10px;
+  }
+  #rg-workspace-shell .rg-topbar-title {
+    display: none;
+  }
+  #rg-workspace-shell .rg-topbar .header-badges {
+    margin-left: auto;
+  }
+  #rg-workspace-shell #tab-ingestion .ingestion-intro {
+    gap: 8px;
+    padding: 12px;
+  }
+  #rg-workspace-shell #tab-ingestion .welcome-title {
+    font-size: 14px;
+  }
+  #rg-workspace-shell #tab-ingestion .welcome-desc {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #rg-workspace-shell #tab-ingestion .welcome-benefits {
+    display: none;
+  }
+  #rg-workspace-shell #tab-ingestion #universal-dropzone {
+    min-height: 164px;
+    padding: 16px 12px;
+  }
+  #rg-workspace-shell #tab-ingestion #universal-dropzone .upload-icon {
+    margin-bottom: 6px;
+  }
+  #rg-workspace-shell #tab-ingestion #universal-dropzone .upload-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  #rg-workspace-shell #tab-ingestion #universal-dropzone .upload-title {
+    font-size: 14px;
+  }
+  #rg-workspace-shell #tab-ingestion #universal-dropzone .upload-hint {
+    margin: 4px auto 8px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  #rg-workspace-shell #tab-ingestion #btn-browse-file {
+    min-height: 42px;
+    margin-top: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rg-workspace-shell *,
+  #rg-workspace-shell *::before,
+  #rg-workspace-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

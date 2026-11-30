@@ -297,6 +297,11 @@
       // Update header titles
       var fname = this.currentParsedWb.filename || 'Workbook';
       if (this.filenameSpan) this.filenameSpan.textContent = fname;
+      // Update custom viewer header if present
+      var wbHeader = document.getElementById('viewer-workbook');
+      if (wbHeader) wbHeader.textContent = fname;
+      var wsHeader = document.getElementById('viewer-worksheet');
+      if (wsHeader) wsHeader.textContent = sheetName;
       if (this.sheetnameSpan) this.sheetnameSpan.textContent = sheetName;
 
       // Update tab active classes
@@ -529,6 +534,10 @@
         cellOrRange = 'G' + rNum;
       }
 
+      if (sheetName && (!this.currentParsedWb || !this.currentParsedWb.sheets || !this.currentParsedWb.sheets[sheetName])) {
+        return false;
+      }
+
       if (sheetName && sheetName !== this.currentSheet) {
         var rowNum = 0;
         var rMatch = cellOrRange.match(/(\d+)/);
@@ -555,6 +564,9 @@
         var parts = clean.split('!');
         sheetPart = parts[0].trim();
         addrPart = parts[1].trim();
+        if (sheetPart && (!this.currentParsedWb || !this.currentParsedWb.sheets || !this.currentParsedWb.sheets[sheetPart])) {
+          return false;
+        }
         if (sheetPart && sheetPart !== this.currentSheet) {
           // Compute required row for the target address so we pre-render enough rows
           var rowNeeded = 0;
@@ -679,6 +691,22 @@
       if (hideBanner !== false && this.findingBanner) {
         this.findingBanner.classList.remove('active');
       }
+    },
+
+    reset: function () {
+      this.currentSheet = null;
+      this.currentParsedWb = null;
+      this.anomalyCounts = {};
+      this.clearHighlight(true);
+      if (this.gridTable) this.gridTable.innerHTML = '';
+      if (this.tabBar) this.tabBar.innerHTML = '';
+      if (this.filenameSpan) this.filenameSpan.textContent = '-';
+      if (this.sheetnameSpan) this.sheetnameSpan.textContent = '-';
+      if (this.metaSpan) this.metaSpan.textContent = 'Mode Baca Asli (Read-Only)';
+      var wbHeader = document.getElementById('viewer-workbook');
+      if (wbHeader) wbHeader.textContent = 'Belum ada workbook';
+      var wsHeader = document.getElementById('viewer-worksheet');
+      if (wsHeader) wsHeader.textContent = '-';
     }
   };
 

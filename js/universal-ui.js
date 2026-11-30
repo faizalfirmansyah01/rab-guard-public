@@ -33,6 +33,29 @@
   var currentFilter = 'all';
   var isSyntheticDemo = false;
   var activeDemoTitle = '';
+  var summaryRenderGeneration = 0;
+
+  function mappingContextFor(sheetName) {
+    var sheet = currentParsedWb && currentParsedWb.sheets && currentParsedWb.sheets[sheetName];
+    return {
+      sheet: sheet || null,
+      sheetName: sheetName,
+      workbookName: currentParsedWb && currentParsedWb.filename || null,
+      workbookFileSize: currentParsedWb && Number(currentParsedWb.fileSize)
+    };
+  }
+
+  function stampMappingContext(mapping, sheetName) {
+    if (!mapping) return mapping;
+    var context = mappingContextFor(sheetName);
+    mapping.worksheetContext = {
+      sheetName: context.sheetName,
+      workbookName: context.workbookName,
+      workbookFileSize: context.workbookFileSize,
+      worksheetRef: context.sheet && context.sheet['!ref'] || null
+    };
+    return mapping;
+  }
 
   function syncNavDisabledReason(button, reason) {
     if (!button) return;
@@ -88,6 +111,9 @@
 
       this.navBtnIngestion = document.getElementById('nav-btn-ingestion');
       this.navBtnRingkasan = document.getElementById('nav-btn-ringkasan');
+      this.summaryEmptyState = document.getElementById('summary-empty-state');
+      this.summaryLoadedContent = document.getElementById('summary-loaded-content');
+      this.btnSummaryOpenIngestion = document.getElementById('btn-summary-open-ingestion');
       this.navBtnPekerjaan = document.getElementById('nav-btn-pekerjaan');
       this.navBtnAudit = document.getElementById('nav-btn-audit');
       this.navBtnSimulasi = document.getElementById('nav-btn-simulasi');
@@ -129,12 +155,16 @@
 
       // Dashboard: Ringkasan
       this.metaSummaryProject = document.getElementById('meta-summary-project');
+      this.metaSummaryWorkbook = document.getElementById('meta-summary-workbook');
       this.metaSummarySheet = document.getElementById('meta-summary-sheet');
       this.metaSummaryDate = document.getElementById('meta-summary-date');
       this.metaSummaryScore = document.getElementById('meta-summary-score');
+      this.btnSummaryRefresh = document.getElementById('btn-summary-refresh');
+      this.summaryRefreshStatus = document.getElementById('summary-refresh-status');
 
       this.statKpiTotal = document.getElementById('kpi-total-anggaran');
       this.statKpiItems = document.getElementById('kpi-total-items');
+      this.statKpiSheets = document.getElementById('kpi-total-sheets');
       this.statKpiFindings = document.getElementById('kpi-total-temuan');
       this.statKpiIntegrity = document.getElementById('kpi-integritas-status');
 
@@ -210,12 +240,54 @@
     bindEvents: function () {
       var self = this;
 
+      var mobileNavToggle = document.getElementById('btn-mobile-nav-toggle');
+      var sidebarMenus = document.getElementById('rg-sidebar-menus');
+      if (mobileNavToggle && sidebarMenus) {
+        mobileNavToggle.addEventListener('click', function () {
+          var isOpen = sidebarMenus.classList.toggle('is-open');
+          mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && sidebarMenus.classList.contains('is-open')) {
+            sidebarMenus.classList.remove('is-open');
+            mobileNavToggle.setAttribute('aria-expanded', 'false');
+            mobileNavToggle.focus();
+          }
+        });
+      }
+
       // Tab navigation
       for (var t = 0; t < this.navTabs.length; t++) {
         this.navTabs[t].addEventListener('click', function () {
           if (this.disabled) return;
           var targetId = this.getAttribute('data-tab');
           self.switchTab(targetId);
+          if (mobileNavToggle && sidebarMenus && sidebarMenus.classList.contains('is-open')) {
+            sidebarMenus.classList.remove('is-open');
+            mobileNavToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      if (this.btnSummaryOpenIngestion) {
+        this.btnSummaryOpenIngestion.addEventListener('click', function () {
+          self.switchTab('tab-ingestion');
+          if (self.navBtnIngestion) self.navBtnIngestion.focus();
+        });
+      }
+      if (this.btnSummaryRefresh) {
+        this.btnSummaryRefresh.addEventListener('click', async function () {
+          if (this.disabled || !window.ProjectManager || typeof window.ProjectManager.refreshActiveDocument !== 'function') return;
+          this.disabled = true;
+          if (self.summaryRefreshStatus) self.summaryRefreshStatus.textContent = 'Memuat ringkasan tersimpan…';
+          try {
+            var context = await window.ProjectManager.getActiveSummaryContext();
+            if (!context || !context.documentId) throw new Error('Dokumen aktif belum memiliki salinan tersimpan.');
+            await window.ProjectManager.refreshActiveDocument(context.documentId);
+            if (self.summaryRefreshStatus) self.summaryRefreshStatus.textContent = 'Ringkasan dimuat ulang dari penyimpanan proyek.';
+          } catch (error) {
+            if (self.summaryRefreshStatus) self.summaryRefreshStatus.textContent = 'Gagal memuat ringkasan: ' + (error.message || error);
+            this.disabled = false;
+          }
         });
       }
 
@@ -269,6 +341,12 @@
       // One primary workbook action starts the consolidated audit.
       if (this.btnConfirmWorkbook) {
         this.btnConfirmWorkbook.addEventListener('click', function () {
+          self.runUniversalAudit();
+        });
+      }
+
+      if (this.btnRunAudit) {
+        this.btnRunAudit.addEventListener('click', function () {
           self.runUniversalAudit();
         });
       }
@@ -371,6 +449,7 @@
      */
     resetWorkbookState: function () {
       // 1. Reset seluruh variabel status internal
+      summaryRenderGeneration++;
       currentParsedWb = null;
       currentInspection = null;
       currentSelectedSheet = null;
@@ -409,6 +488,8 @@
       if (this.previewContainer) this.previewContainer.style.display = 'none';
       if (this.mappingContainer) this.mappingContainer.style.display = 'none';
       if (this.containerSubtotals) this.containerSubtotals.style.display = 'none';
+      if (this.summaryEmptyState) this.summaryEmptyState.hidden = false;
+      if (this.summaryLoadedContent) this.summaryLoadedContent.hidden = true;
       if (this.filenameEl) this.filenameEl.textContent = '';
       if (this.fileInfoEl) this.fileInfoEl.textContent = '';
       if (this.btnConfirmWorkbook) this.btnConfirmWorkbook.disabled = true;
@@ -428,16 +509,20 @@
       if (this.tbodyMapping) this.tbodyMapping.innerHTML = '';
 
       // 6. Reset Metadata dan Kartu KPI pada Tab Ringkasan
-      if (this.metaSummaryProject) this.metaSummaryProject.textContent = 'Nama Dokumen';
+      if (this.metaSummaryProject) this.metaSummaryProject.textContent = 'Ringkasan belum tersedia';
+      if (this.metaSummaryWorkbook) this.metaSummaryWorkbook.textContent = 'Selesaikan audit workbook untuk menampilkan ringkasan proyek.';
       if (this.metaSummarySheet) this.metaSummarySheet.textContent = '-';
       if (this.metaSummaryDate) this.metaSummaryDate.textContent = '-';
       if (this.metaSummaryScore) this.metaSummaryScore.textContent = '—';
+      if (this.btnSummaryRefresh) this.btnSummaryRefresh.disabled = true;
+      if (this.summaryRefreshStatus) this.summaryRefreshStatus.textContent = '';
 
       if (this.statKpiTotal) this.statKpiTotal.textContent = '-';
       var subCard = (this.statKpiTotal && this.statKpiTotal.parentElement) ? this.statKpiTotal.parentElement.querySelector('.card-subtitle') : null;
       if (subCard) subCard.textContent = 'Rekalkulasi independen volume × harga';
 
       if (this.statKpiItems) this.statKpiItems.textContent = '-';
+      if (this.statKpiSheets) this.statKpiSheets.textContent = '-';
       if (this.statKpiFindings) this.statKpiFindings.textContent = '-';
       if (this.statKpiIntegrity) {
         this.statKpiIntegrity.textContent = 'MEMERIKSA';
@@ -472,6 +557,14 @@
         });
       }
       if (this.tbodyFindings) this.tbodyFindings.innerHTML = '';
+      if (window.SourceViewer && typeof window.SourceViewer.reset === 'function') {
+        window.SourceViewer.reset();
+      } else {
+        var wbHeader = document.getElementById('viewer-workbook');
+        if (wbHeader) wbHeader.textContent = 'Belum ada workbook';
+        var wsHeader = document.getElementById('viewer-worksheet');
+        if (wsHeader) wsHeader.textContent = '-';
+      }
       this.clearUnitConsistencyResult();
 
       // 9. Reset Tab Simulasi Sensitivitas
@@ -700,7 +793,12 @@
       return true;
     },
     setDashboardTabsEnabled: function (enabled, simulationAvailable, unitAnalysisAvailable) {
-      var tabs = [this.navBtnRingkasan, this.navBtnPekerjaan, this.navBtnAudit];
+      if (this.navBtnRingkasan) {
+        this.navBtnRingkasan.removeAttribute('disabled');
+        this.navBtnRingkasan.removeAttribute('title');
+        syncNavDisabledReason(this.navBtnRingkasan, '');
+      }
+      var tabs = [this.navBtnPekerjaan, this.navBtnAudit];
       tabs.forEach(function (btn) {
         if (!btn) return;
         if (enabled) {
@@ -898,9 +996,14 @@
         else if (shownRole === 'SCHEDULE') roleClass = 'role-kurva';
 
         var td1 = document.createElement('td');
-        var strong1 = document.createElement('strong');
-        strong1.textContent = s.sheetName;
-        td1.appendChild(strong1);
+        var sheetButton = document.createElement('button');
+        sheetButton.type = 'button';
+        sheetButton.className = 'sheet-select-control';
+        sheetButton.textContent = s.sheetName;
+        sheetButton.setAttribute('aria-pressed', s.sheetName === currentSelectedSheet ? 'true' : 'false');
+        sheetButton.setAttribute('aria-label', 'Tinjau worksheet ' + s.sheetName + ' dan pemetaan kolom');
+        sheetButton.addEventListener('click', function () { self.selectSheet(s.sheetName); });
+        td1.appendChild(sheetButton);
         if (s.isHidden) {
           var hiddenSpan = document.createElement('span');
           hiddenSpan.style.fontSize = '11px';
@@ -961,17 +1064,15 @@
       this.invalidateAuditResults();
       currentSelectedSheet = sheetName;
       currentSheetConfirmed = false;
-      this.renderSheetsTable();
-
       var sheetMeta = currentInspection.sheets.find(function (s) { return s.sheetName === sheetName; });
-      this.renderPreview(sheetMeta);
-
       var sheet = currentParsedWb.sheets[sheetName];
       var detection = window.HeaderDetector.detect(sheet);
-      currentMappingConfig = window.ColumnMapper.createInitialMapping(detection);
+      currentMappingConfig = stampMappingContext(window.ColumnMapper.createInitialMapping(detection), sheetName);
       currentHeaderNeedsConfirmation = !detection.found || detection.confidence < 70 || detection.ambiguous;
       currentHeaderConfirmed = !currentHeaderNeedsConfirmation;
 
+      this.renderSheetsTable();
+      this.renderPreview(sheetMeta);
       this.renderMappingInterface(detection);
       if (this.sheetSelectionNotice) {
         this.sheetSelectionNotice.textContent = 'Lembar "' + sheetName + '" dipilih. Periksa pratinjau dan konfirmasi baris header bila diminta.';
@@ -1023,13 +1124,33 @@
 
     updateWorkflowActions: function () {
       var hasWorkbook = !!currentParsedWb;
-      var ready = hasWorkbook;
-      if (this.btnRunAudit) {
-        this.btnRunAudit.disabled = true;
+      var sheetMetadata = currentInspection && Array.isArray(currentInspection.sheets) ? currentInspection.sheets : [];
+      var hasAutomaticBoq = sheetMetadata.some(function (sheet) { return sheet.normalizationReady; });
+      var hasUnresolvedBoq = sheetMetadata.some(function (sheet) {
+        return (sheet.semanticRole === 'PRIMARY_BOQ' || sheet.detectedRole === 'RAB') && !sheet.normalizationReady;
+      });
+      var selectedMeta = sheetMetadata.filter(function (sheet) { return sheet.sheetName === currentSelectedSheet; })[0];
+      var selectedIsBoqCandidate = selectedMeta &&
+        (selectedMeta.semanticRole === 'PRIMARY_BOQ' || selectedMeta.detectedRole === 'RAB');
+      var mappingValidation = currentMappingConfig && window.ColumnMapper && selectedIsBoqCandidate
+        ? window.ColumnMapper.validateMapping(currentMappingConfig, mappingContextFor(currentSelectedSheet))
+        : { valid: false, errors: [] };
+      var manualMappingReady = !!(selectedIsBoqCandidate && currentHeaderConfirmed && mappingValidation.valid);
+      var selectedHeaderNeedsReview = !!(selectedIsBoqCandidate && currentHeaderNeedsConfirmation);
+      var selectedMappingIncomplete = !!selectedIsBoqCandidate && !manualMappingReady;
+      var blockWorkbookAudit = selectedMappingIncomplete || (!hasAutomaticBoq && hasUnresolvedBoq && !manualMappingReady);
+      var canRunManualMapping = hasWorkbook && manualMappingReady && !currentAuditResult && !auditRunInProgress;
+
+      if (this.btnRunAudit) this.btnRunAudit.disabled = !canRunManualMapping;
+      if (this.btnConfirmWorkbook) {
+        this.btnConfirmWorkbook.disabled = !hasWorkbook || !!currentAuditResult || auditRunInProgress || blockWorkbookAudit;
       }
-      if (this.btnConfirmWorkbook) this.btnConfirmWorkbook.disabled = !ready || !!currentAuditResult || auditRunInProgress;
       if (this.workbookConfirmationStatus && hasWorkbook && !currentAuditResult && !auditAttempted) {
-        this.workbookConfirmationStatus.textContent = 'Workbook siap diperiksa. Semua worksheet akan diproses otomatis sejauh dapat dikenali.';
+        this.workbookConfirmationStatus.textContent = blockWorkbookAudit
+          ? (selectedMappingIncomplete && mappingValidation.errors && mappingValidation.errors.length
+            ? 'Pemetaan perlu ditinjau: ' + mappingValidation.errors.join(' ')
+            : 'Pilih worksheet BOQ, konfirmasi baris header, dan selesaikan pemetaan sebelum menjalankan audit.')
+          : 'Workbook siap diperiksa. Semua worksheet yang dikenali akan diproses; sheet lain tetap dicatat untuk ditinjau.';
       }
 
       if (!this.mappingActionStatus) return;
@@ -1037,6 +1158,12 @@
         this.mappingActionStatus.textContent = 'Audit selesai. Hasil telah ditampilkan; ubah sheet atau pemetaan untuk menjalankan ulang.';
       } else if (!hasWorkbook) {
         this.mappingActionStatus.textContent = 'Unggah workbook untuk memulai pemeriksaan seluruh sheet.';
+      } else if (selectedMappingIncomplete && mappingValidation.errors && mappingValidation.errors.length) {
+        this.mappingActionStatus.textContent = 'Pemetaan ditolak. Tinjau ulang: ' + mappingValidation.errors.join(' ');
+      } else if (selectedHeaderNeedsReview || selectedMappingIncomplete) {
+        this.mappingActionStatus.textContent = 'Konfirmasi baris header yang benar sebelum menjalankan audit.';
+      } else if (!hasAutomaticBoq && hasUnresolvedBoq && !manualMappingReady) {
+        this.mappingActionStatus.textContent = 'Worksheet BOQ memerlukan konfirmasi header dan pemetaan.';
       } else {
         this.mappingActionStatus.textContent = 'Pemeriksaan akan memproses semua sheet BOQ yang teridentifikasi yakin dan melaporkan sheet yang belum jelas.';
       }
@@ -1060,9 +1187,13 @@
       }
 
       this.invalidateAuditResults();
-      currentMappingConfig = window.ColumnMapper.createInitialMapping(detection);
+      currentMappingConfig = stampMappingContext(window.ColumnMapper.createInitialMapping(detection), currentSelectedSheet);
       currentHeaderConfirmed = true;
       currentHeaderNeedsConfirmation = false;
+      var selectedMeta = currentInspection && currentInspection.sheets.find(function (meta) {
+        return meta.sheetName === currentSelectedSheet;
+      });
+      if (selectedMeta) this.renderPreview(selectedMeta);
       this.renderMappingInterface(detection);
       this.updateWorkflowActions();
       this.persistProjectState();
@@ -1106,6 +1237,10 @@
 
       sampleRows.forEach(function (r) {
         var tr = document.createElement('tr');
+        if (currentHeaderConfirmed && currentMappingConfig && currentSelectedSheet === sheetMeta.sheetName &&
+            r.rowIndex === currentMappingConfig.headerRowIndex) {
+          tr.className = 'preview-header-selected';
+        }
         var tdRow = document.createElement('td');
         tdRow.className = 'center-col';
         tdRow.style.color = 'var(--text-muted)';
@@ -1273,7 +1408,25 @@
       auditRunInProgress = true;
       this.updateWorkflowActions();
       try {
-        currentCanonicalData = window.DataNormalizer.normalizeWorkbook(currentParsedWb, currentInspection);
+        var manualMappingOverrides = {};
+        var selectedMeta = currentInspection && currentInspection.sheets.find(function (meta) {
+          return meta.sheetName === currentSelectedSheet;
+        });
+        var selectedIsBoq = selectedMeta &&
+          (selectedMeta.semanticRole === 'PRIMARY_BOQ' || selectedMeta.semanticRole === 'RAB' || selectedMeta.detectedRole === 'RAB');
+        if (selectedIsBoq && currentHeaderConfirmed && currentMappingConfig) {
+          var manualValidation = window.ColumnMapper.validateMapping(currentMappingConfig, mappingContextFor(currentSelectedSheet));
+          if (!manualValidation.valid) {
+            auditAttempted = false;
+            auditRunInProgress = false;
+            this.updateWorkflowActions();
+            if (this.mappingActionStatus) this.mappingActionStatus.textContent = 'Pemetaan ditolak. Tinjau ulang: ' + manualValidation.errors.join(' ');
+            if (this.workbookConfirmationStatus) this.workbookConfirmationStatus.textContent = 'Audit dihentikan karena pemetaan tidak sesuai dengan worksheet aktif.';
+            return false;
+          }
+          manualMappingOverrides[currentSelectedSheet] = currentMappingConfig;
+        }
+        currentCanonicalData = window.DataNormalizer.normalizeWorkbook(currentParsedWb, currentInspection, manualMappingOverrides);
         currentMaterialLogisticsResult = null;
         if (!currentCanonicalData.statistics.processedBoqSheets) {
           currentAuditResult = null;
@@ -1510,22 +1663,44 @@
     renderRingkasanTab: function (valIngest) {
       if (!currentCanonicalData || !currentAuditResult) return;
 
+      if (this.summaryEmptyState) this.summaryEmptyState.hidden = true;
+      if (this.summaryLoadedContent) this.summaryLoadedContent.hidden = false;
+      var summaryGeneration = ++summaryRenderGeneration;
+
       var baseCalc = window.UniversalSimulasi.recalculateBaseline(currentCanonicalData);
       var items = currentCanonicalData.workItems || [];
       var subtotals = currentCanonicalData.subtotals || [];
+      var summaryWorkbookName = (currentCanonicalData.project && currentCanonicalData.project.sourceFilename) || (currentParsedWb && currentParsedWb.filename) || 'tidak tersedia';
 
       if (this.metaSummaryProject) {
-        this.metaSummaryProject.textContent = isSyntheticDemo ? activeDemoTitle : (currentCanonicalData.project.projectName || currentParsedWb.filename);
+        this.metaSummaryProject.textContent = isSyntheticDemo ? activeDemoTitle : 'Memuat proyek aktif…';
+      }
+      if (this.metaSummaryWorkbook) {
+        this.metaSummaryWorkbook.textContent = 'Workbook: ' + summaryWorkbookName;
+      }
+      var hasManifest = Array.isArray(currentCanonicalData.workbookManifest);
+      var manifest = hasManifest ? currentCanonicalData.workbookManifest : [];
+      var processedSheets = manifest.filter(function (entry) { return entry && entry.status === 'processed'; });
+      if (this.statKpiSheets) {
+        this.statKpiSheets.textContent = hasManifest
+          ? manifest.length + ' total · ' + processedSheets.length + ' diproses' : 'Tidak tersedia';
       }
       if (this.metaSummarySheet) {
-        this.metaSummarySheet.textContent = currentSelectedSheet + ' (Baris Header ke-' + currentMappingConfig.headerRow1Based + ')';
+        this.metaSummarySheet.textContent = !hasManifest
+          ? 'Data worksheet tidak tersedia'
+          : (processedSheets.length
+            ? processedSheets.map(function (entry) { return entry.name; }).join(', ')
+            : 'Tidak ada worksheet yang berhasil diproses');
       }
       if (this.metaSummaryDate) {
-        this.metaSummaryDate.textContent = new Date().toLocaleString('id-ID');
+        var auditedAt = currentAuditResult.auditedAt ? new Date(currentAuditResult.auditedAt) : null;
+        this.metaSummaryDate.textContent = auditedAt && !Number.isNaN(auditedAt.getTime())
+          ? auditedAt.toLocaleString('id-ID') : 'Tidak tersedia';
       }
       if (this.metaSummaryScore) {
-        var score = valIngest ? valIngest.stats.completenessScore : 100;
-        this.metaSummaryScore.textContent = score + ' / 100';
+        var score = valIngest && valIngest.stats && Number.isFinite(valIngest.stats.completenessScore)
+          ? valIngest.stats.completenessScore : null;
+        this.metaSummaryScore.textContent = score === null ? 'Tidak tersedia' : score + ' / 100';
       }
 
       if (this.statKpiTotal) {
@@ -1569,6 +1744,22 @@
           this.statKpiIntegrity.textContent = 'INTEGRITAS BAIK';
           this.statKpiIntegrity.style.color = 'var(--color-success)';
         }
+      }
+
+      if (!isSyntheticDemo && window.ProjectManager && typeof window.ProjectManager.getActiveSummaryContext === 'function') {
+        window.ProjectManager.getActiveSummaryContext().then(function (context) {
+          if (summaryGeneration !== summaryRenderGeneration || !this.metaSummaryProject) return;
+          this.metaSummaryProject.textContent = context && context.projectName
+            ? context.projectName : 'Proyek belum tersimpan';
+          if (this.btnSummaryRefresh) this.btnSummaryRefresh.disabled = !(context && context.documentId);
+        }.bind(this)).catch(function () {
+          if (summaryGeneration !== summaryRenderGeneration || !this.metaSummaryProject) return;
+          this.metaSummaryProject.textContent = 'Metadata proyek tidak dapat dimuat';
+          if (this.btnSummaryRefresh) this.btnSummaryRefresh.disabled = true;
+        }.bind(this));
+      } else if (isSyntheticDemo && this.metaSummaryProject) {
+        this.metaSummaryProject.textContent = activeDemoTitle;
+        if (this.btnSummaryRefresh) this.btnSummaryRefresh.disabled = true;
       }
 
       // Render Subtotals Breakdown if present
@@ -1982,7 +2173,7 @@
       btnFp.className = 'sample-btn';
       btnFp.style.marginTop = '6px';
       btnFp.style.fontSize = '11px';
-      btnFp.textContent = isFP ? 'Batal False Positive' : '⚠️ Tandai False Positive';
+      btnFp.textContent = isFP ? 'Batal false positive' : 'Tandai false positive';
       btnFp.addEventListener('click', function () {
         if (isFP) {
           window.UserFeedback.unmarkFalsePositive(f.id);
@@ -2017,9 +2208,21 @@
       var importedCount = baseline ? baseline.importedAmountItemsCount : 0;
       var calculableCount = baseline ? baseline.calculableItemsCount : 0;
       var comparableCount = baseline ? baseline.comparableItemsCount : 0;
+      var processedSheets = (canonicalData && Array.isArray(canonicalData.workbookManifest)
+        ? canonicalData.workbookManifest
+            .filter(function (entry) { return entry && entry.status === 'processed'; })
+            .map(function (entry) { return entry.name || entry.sheetName; })
+            .filter(Boolean)
+        : []);
+      var worksheetLabel = (canonicalData && canonicalData.project && canonicalData.project.activeSheet) ||
+        (processedSheets.length === 1
+          ? 'Seluruh Workbook (' + processedSheets[0] + ')'
+          : (processedSheets.length > 1
+              ? 'Seluruh Workbook (' + processedSheets.length + ' sheet: ' + processedSheets.join(', ') + ')'
+              : (currentSelectedSheet || (currentInspection && currentInspection.primaryRabSheet) || '')));
       return {
         workbook: canonicalData && canonicalData.project ? canonicalData.project.sourceFilename || '' : '',
-        worksheet: canonicalData && canonicalData.project ? canonicalData.project.activeSheet || '' : '',
+        worksheet: worksheetLabel,
         itemsCount: itemsCount,
         coverageText: baseline
           ? calculableCount + '/' + itemsCount + ' dapat dihitung; ' + baseline.uncalculableItemsCount + ' belum lengkap; nilai sumber tersedia untuk ' + importedCount + '/' + itemsCount + ' item'

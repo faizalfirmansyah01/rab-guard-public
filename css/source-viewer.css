@@ -4,15 +4,15 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  background: #ffffff;
-  border: 1px solid var(--border-strong, #cbd5e1);
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  background: var(--color-white, #ffffff);
+  border: 1px solid var(--color-border, #DFE5EF);
+  border-radius: var(--radius-card, 12px);
+  box-shadow: 0 4px 14px rgb(7 18 46 / 6%);
   margin-top: 24px;
   margin-bottom: 24px;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #1e293b;
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  color: var(--color-text, #14243A);
 }
 
 /* Header bar */
@@ -20,12 +20,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  background: #0f172a;
-  color: #f8fafc;
+  padding: 12px 16px;
+  background: var(--color-navy-900, #07122E);
+  color: var(--color-text-inverse, #ffffff);
   font-size: 13px;
   font-weight: 600;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid var(--color-border-dark, #1D2F5C);
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -38,14 +38,14 @@
 }
 
 .sv-header-badge {
-  background: #0284c7;
+  background: var(--color-accent-600, #1647FF);
   color: #ffffff;
   font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
 }
 
 .sv-header-meta {
@@ -194,6 +194,7 @@
 /* Formula Bar & Name Box */
 .sv-formula-bar-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   background: #ffffff;
   border-bottom: 1px solid #cbd5e1;
@@ -227,6 +228,7 @@
 
 .sv-formula-input {
   flex: 1;
+  min-width: 140px;
   height: 28px;
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -571,4 +573,16 @@
 @keyframes svFadeIn {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .sv-search-bar {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+  .sv-search-input {
+    min-width: 0;
+    flex: 1;
+  }
 }

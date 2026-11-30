@@ -263,7 +263,14 @@
     // Resolve fingerprints before committing any state.
     await Promise.all(Object.keys(snapshot.engineResults || {}).map(async function (key) {
       var record = snapshot.engineResults[key];
-      if (!record || !record.result || !['COMPLETE','PARTIAL'].includes(record.status)) return;
+      if (!record) return;
+      if (!record.result || !['COMPLETE','PARTIAL'].includes(record.status)) {
+        // Preserve terminal states such as INSUFFICIENT_DATA and NOT_RUN. They
+        // have no fingerprint to recompute, but omitting them makes a restored
+        // snapshot look as if the engine had never reported its status.
+        engineStatus[key] = record.status || 'NOT_RUN';
+        return;
+      }
       var ids = record.inputSnapshotIds || {}, inputs = {}, missing = false;
       Object.keys(ids).forEach(function (role) { var id = ids[role], value = snapshot.canonicalSnapshots[id] || snapshot.supplementalSnapshots && snapshot.supplementalSnapshots[id]; if (value === undefined) missing = true; else inputs[role] = value; });
       if (missing || !record.inputFingerprint || record.inputFingerprint.status !== 'COMPLETE' || helper.engineVersion(record.engineName) !== record.engineVersion) { engineStatus[key] = 'STALE'; return; }
@@ -374,6 +381,29 @@
     renderDocumentRegistry();
 
     return doc;
+  }
+
+  /** Read the active project's persisted display context for the summary view. */
+  async function getActiveSummaryContext() {
+    if (!activeProjectId) return null;
+    const projectId = activeProjectId, documentId = activeDocumentId;
+    const projects = await window.ProjectStorage.getAllProjects();
+    const project = projects.find(item => item.projectId === projectId) || null;
+    const document = documentId ? await window.ProjectStorage.getDocument(documentId) : null;
+    if (projectId !== activeProjectId || documentId !== activeDocumentId) return null;
+    return project ? {
+      projectId: project.projectId,
+      projectName: project.projectName,
+      documentId: document && document.projectId === projectId ? document.documentId : null
+    } : null;
+  }
+
+  /** Reload the current document through the existing snapshot restore path. */
+  async function refreshActiveDocument(documentId) {
+    if (!documentId || documentId !== activeDocumentId) {
+      throw new Error('Dokumen yang diminta bukan dokumen aktif saat ini.');
+    }
+    return setActiveDocument(documentId);
   }
   /** UI rendering helpers – simplistic implementations using prompts and alerts */
   function renderProjectList() {
@@ -534,6 +564,8 @@
     deleteCurrentProject,
     addDocument,
     setActiveDocument,
-    persistDocumentUpdates
+    persistDocumentUpdates,
+    getActiveSummaryContext,
+    refreshActiveDocument
   };
 })(typeof window !== 'undefined' ? window : this);

@@ -1,0 +1,360 @@
+/* css/ingestion-page.css — Phase 2A: Berkas & Pemetaan Workspace Styles (scoped to #tab-ingestion) */
+
+#tab-ingestion .ingestion-header {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+#tab-ingestion .ingestion-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+#tab-ingestion .ingestion-header p {
+  margin-top: var(--space-2);
+  font-size: var(--text-body-lg);
+  color: var(--color-text-muted);
+}
+
+/* Compact engineering workflow strip */
+#tab-ingestion .ingestion-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent-600);
+  border-radius: var(--radius-card);
+}
+#tab-ingestion .ingestion-intro .welcome-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+#tab-ingestion .ingestion-intro .welcome-desc {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+#tab-ingestion .ingestion-intro .welcome-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+#tab-ingestion .ingestion-intro .welcome-benefits li::before {
+  content: "• ";
+  color: var(--color-accent-600);
+}
+
+/* Dropzone */
+#tab-ingestion #universal-dropzone {
+  background: var(--color-white);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+#tab-ingestion #universal-dropzone:hover,
+#tab-ingestion #universal-dropzone.drag-over {
+  border-color: var(--color-accent-600);
+  background: var(--color-accent-soft);
+}
+#tab-ingestion #universal-dropzone .upload-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+#tab-ingestion #universal-dropzone .upload-hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* Stage 2 container */
+#tab-ingestion #ingestion-stage-2 {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+/* Workbook meta card */
+#tab-ingestion #universal-meta-box {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+#tab-ingestion .ingestion-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+#tab-ingestion #universal-filename {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+#tab-ingestion #universal-file-info {
+  margin: var(--space-1) 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+#tab-ingestion .ingestion-meta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-light);
+}
+#tab-ingestion #workbook-confirmation-status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Section containers (Sheets, Preview, Mapping) */
+#tab-ingestion .ingestion-section {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+#tab-ingestion .ingestion-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+#tab-ingestion .ingestion-section-header h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+}
+#tab-ingestion #sheet-selection-notice {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Mapping toolbar */
+#tab-ingestion .ingestion-mapping-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+}
+#tab-ingestion #mapping-header-info {
+  margin: var(--space-1) 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+#tab-ingestion #header-correction-controls {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+#tab-ingestion .ingestion-mapping-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+#tab-ingestion #mapping-action-status {
+  margin: 0;
+  max-width: 360px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* Technical tables inside #tab-ingestion */
+#tab-ingestion .table-responsive {
+  max-width: 100%;
+  overflow: auto;
+}
+#tab-ingestion .data-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+#tab-ingestion .data-table th,
+#tab-ingestion .data-table td {
+  padding: var(--space-2);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+}
+#tab-ingestion .data-table th {
+  background: var(--color-gray-50);
+  font-weight: 600;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.3;
+}
+#tab-ingestion .data-table tbody tr:hover td {
+  background: var(--color-gray-100);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #tab-ingestion .ingestion-header h2 {
+    font-size: 22px;
+  }
+  #tab-ingestion .ingestion-section,
+  #tab-ingestion #universal-meta-box {
+    padding: var(--space-4);
+  }
+  #tab-ingestion .ingestion-mapping-cta {
+    align-items: flex-start;
+    width: 100%;
+  }
+  #tab-ingestion #mapping-action-status {
+    text-align: left;
+    max-width: none;
+  }
+  #tab-ingestion #btn-confirm-workbook,
+  #tab-ingestion #btn-run-universal-audit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  #tab-ingestion .ingestion-header {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+  }
+  #tab-ingestion .ingestion-header p {
+    margin-top: var(--space-1);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #tab-ingestion .ingestion-intro {
+    display: block;
+    padding: 12px 14px;
+    margin-bottom: var(--space-3);
+  }
+  #tab-ingestion .ingestion-intro .welcome-title {
+    font-size: 16px;
+  }
+  #tab-ingestion .ingestion-intro .welcome-desc {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  #tab-ingestion .ingestion-intro .welcome-benefits {
+    gap: 5px 7px;
+    margin-top: var(--space-2);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  #tab-ingestion .ingestion-intro .welcome-benefits li {
+    padding: 3px 7px;
+  }
+  #tab-ingestion #universal-dropzone {
+    padding: 16px 12px;
+  }
+  #tab-ingestion #universal-dropzone .upload-icon {
+    margin-bottom: 6px;
+  }
+  #tab-ingestion #universal-dropzone .upload-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  #tab-ingestion #universal-dropzone .upload-title {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  #tab-ingestion #universal-dropzone .upload-hint {
+    margin: 4px auto 10px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #tab-ingestion #btn-browse-file {
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  #tab-ingestion .ingestion-header p {
+    font-size: 13.5px;
+  }
+  #tab-ingestion .ingestion-intro {
+    padding: 10px 12px;
+  }
+  #tab-ingestion .ingestion-intro .welcome-benefits {
+    gap: 4px 6px;
+    margin-top: 6px;
+  }
+  #tab-ingestion .ingestion-intro .welcome-benefits li {
+    padding: 2px 6px;
+  }
+  #tab-ingestion #universal-dropzone {
+    padding: 9px 10px;
+  }
+}
+
+/* The worksheet inventory exposes the existing preview/mapping workflow. */
+#tab-ingestion .sheet-select-control {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent-600);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+#tab-ingestion .sheet-select-control:hover,
+#tab-ingestion .sheet-select-control[aria-pressed="true"] {
+  color: var(--color-accent-600);
+  text-decoration-color: currentColor;
+}
+#tab-ingestion .preview-header-selected td {
+  background: var(--color-accent-soft);
+  font-weight: 600;
+}

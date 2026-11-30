@@ -18,7 +18,7 @@
      * Sheets with uncertain roles, headers, or mappings stay in the manifest
      * with an explicit unresolved status and are excluded from totals.
      */
-    normalizeWorkbook: function (rawWb, inspection) {
+    normalizeWorkbook: function (rawWb, inspection, manualMappings) {
       if (!rawWb || !rawWb.sheets || !window.WorkbookInspector || !window.HeaderDetector || !window.ColumnMapper) {
         throw new Error('Komponen inspeksi workbook tidak tersedia.');
       }
@@ -34,6 +34,9 @@
       var sheetMetadata = inspection.sheets || [];
 
       sheetMetadata.forEach(function (meta, sheetIndex) {
+        var manualMapping = manualMappings && manualMappings[meta.sheetName];
+        var explicitlySelectedBoq = !!(manualMapping &&
+          (meta.semanticRole === 'PRIMARY_BOQ' || meta.semanticRole === 'RAB' || meta.detectedRole === 'RAB'));
         var entry = {
           name: meta.sheetName,
           index: sheetIndex,
@@ -41,7 +44,7 @@
           usedRange: meta.range || null,
           rowCount: meta.rowCount || 0,
           columnCount: meta.colCount || 0,
-          role: meta.semanticRole || meta.detectedRole || 'OTHER',
+          role: explicitlySelectedBoq ? 'PRIMARY_BOQ' : (meta.semanticRole || meta.detectedRole || 'OTHER'),
           detectedRole: meta.detectedRole || 'OTHER',
           confidence: meta.semanticConfidence !== undefined ? meta.semanticConfidence : meta.confidence,
           evidence: (meta.clues || []).slice(),
@@ -52,14 +55,32 @@
           unresolvedReasons: []
         };
         var sheet = rawWb.sheets[meta.sheetName];
+        var manualValidation = explicitlySelectedBoq && sheet
+          ? window.ColumnMapper.validateMapping(manualMapping, {
+            sheet: sheet,
+            sheetName: meta.sheetName,
+            workbookName: rawWb.filename || null
+          }) : null;
         if (!sheet) {
           entry.status = 'unresolved';
           entry.unresolvedReasons.push('Sheet tidak tersedia pada data workbook yang dibaca.');
-        } else if (entry.role === 'PRIMARY_BOQ' && Number(entry.confidence) >= 70) {
-          var detection = window.HeaderDetector.detect(sheet);
+        } else if (explicitlySelectedBoq && (!manualValidation || !manualValidation.valid)) {
+          entry.mapping = manualMapping;
+          entry.status = 'unresolved';
+          entry.unresolvedReasons = manualValidation && manualValidation.errors.length
+            ? manualValidation.errors.slice() : ['Pemetaan manual tidak dapat divalidasi.'];
+        } else if (entry.role === 'PRIMARY_BOQ' && (Number(entry.confidence) >= 70 || explicitlySelectedBoq)) {
+          var detection = explicitlySelectedBoq ? {
+            found: true,
+            ambiguous: false,
+            confidence: 100,
+            headerRow1Based: manualMapping.headerRowIndex + 1,
+            headerRowEnd1Based: Number.isInteger(manualMapping.headerRowEndIndex)
+              ? manualMapping.headerRowEndIndex + 1 : manualMapping.headerRowIndex + 1
+          } : window.HeaderDetector.detect(sheet);
           entry.headerRow = detection.found ? detection.headerRow1Based : null;
           entry.headerRowEnd = detection.found ? detection.headerRowEnd1Based : null;
-          var mapping = window.ColumnMapper.createInitialMapping(detection);
+          var mapping = explicitlySelectedBoq ? manualMapping : window.ColumnMapper.createInitialMapping(detection);
           entry.mapping = mapping;
           if (!detection.found || detection.ambiguous || detection.confidence < 70) {
             entry.status = 'unresolved';

@@ -1,0 +1,128 @@
+/* Workspace Shell – scoped to #rg-workspace-shell */
+#rg-workspace-shell {
+  /* token aliases – only those actually used */
+  --color-bg: var(--color-workspace);
+  --color-header-bg: var(--color-navy-900);
+  --color-header-text: var(--color-text-inverse);
+  --spacing: var(--space-4);
+}
+
+/* Header (workspace top bar) */
+#rg-workspace-shell .app-header.rg-topbar {
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+  padding: var(--spacing);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+/* Breadcrumb – verified selector .rg-breadcrumb */
+#rg-workspace-shell .rg-breadcrumb {
+  font-size: var(--text-sm);
+  padding: var(--spacing);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+/* Main column – holds tab panels */
+#rg-workspace-shell .rg-main-column {
+  padding: var(--spacing);
+  background: var(--color-bg);
+  /* natural height – no explicit calc() */
+}
+
+/* Active navigation button */
+#rg-workspace-shell .tab-btn.active {
+  background: var(--color-accent-600);
+  color: var(--color-on-accent);
+}
+
+/* Focus‑visible */
+#rg-workspace-shell .tab-btn:focus-visible,
+#rg-workspace-shell .rg-mobile-nav-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Sidebar mobile bar & collapsible menu container */
+#rg-workspace-shell .rg-sidebar-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+#rg-workspace-shell .rg-mobile-nav-toggle {
+  display: none;
+}
+#rg-workspace-shell .rg-sidebar-menus {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #rg-workspace-shell .rg-sidebar {
+    max-height: none;
+    overflow: visible;
+  }
+  #rg-workspace-shell .rg-brand-area {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  #rg-workspace-shell .rg-mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-border-dark);
+    background: rgb(255 255 255 / 8%);
+    color: var(--color-text-inverse);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #rg-workspace-shell .rg-sidebar-menus {
+    display: none;
+    margin-top: var(--space-3);
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+  #rg-workspace-shell .rg-sidebar-menus.is-open {
+    display: flex;
+  }
+  #rg-workspace-shell .app-header.rg-topbar,
+  #rg-workspace-shell .rg-breadcrumb,
+  #rg-workspace-shell .rg-main-column {
+    padding: var(--space-2);
+  }
+  #rg-workspace-shell .app-header.rg-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+  #rg-workspace-shell .rg-topbar-title {
+    margin-right: 0;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  #rg-workspace-shell .rg-topbar .header-badges {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  #rg-workspace-shell .rg-topbar #active-doc-badge {
+    max-width: 100%;
+  }
+}

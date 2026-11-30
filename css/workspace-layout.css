@@ -1,0 +1,48 @@
+/* Workspace Layout – scoped to #rg-workspace-shell */
+#rg-workspace-shell {
+  display: grid;
+  /* Desktop layout: sidebar + header on top row, main below */
+  grid-template-areas:
+    "sidebar main";
+  grid-template-columns: minmax(250px, 20%) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  /* Ensure full height for grid */
+}
+
+/* Assign grid areas */
+#rg-workspace-shell .rg-sidebar {
+  grid-area: sidebar;
+  /* Keep existing flex behavior */
+  display: flex;
+  flex-direction: column;
+  /* overflow-y: auto; */
+}
+
+#rg-workspace-shell .app-header.rg-topbar {
+  grid-area: header;
+  /* Existing header styles remain scoped in workspace-shell.css */
+}
+
+#rg-workspace-shell .main-content {
+  grid-area: main;
+  /* overflow-y: auto; */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #rg-workspace-shell {
+    grid-template-areas:
+      "sidebar"
+      "main";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 100vh;
+  }
+  /* Keep sidebar visible, stack vertically */
+  #rg-workspace-shell .rg-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+}
